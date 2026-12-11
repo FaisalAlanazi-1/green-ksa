@@ -132,6 +132,12 @@ A trigger on `auth.users` rejects any sign-up without a ticket, so the CAPTCHA c
 | --- | --- | --- |
 | ![Environmental Awareness Survey with the welcome message and answers selected](docs/screenshots/survey-filled.png) | ![Ratings page with the average rating and visitor comments](docs/screenshots/feedback-public.png) | ![About Us slideshow showing a developer profile](docs/screenshots/about.png) |
 
+After a form is completed, the page moves the user on instead of leaving the form on screen:
+
+| Registered: Sign In opens with the username filled in | Survey submitted | Rating posted |
+| --- | --- | --- |
+| ![Sign In page showing "Account created" with the username already filled in](docs/screenshots/signin-registered.png) | ![Thank-you screen after the survey with buttons to rate the site, explore initiatives or go home](docs/screenshots/survey-success.png) | ![Thank-you screen after posting a rating, next to the updated list of reviews](docs/screenshots/feedback-success.png) |
+
 <p align="center"><img src="docs/screenshots/mobile-home.png" alt="Green KSA home page on a phone" width="300"></p>
 
 ## Team
