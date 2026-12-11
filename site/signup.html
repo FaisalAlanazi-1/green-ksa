@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green KSA | Sign Up</title>
+    <meta name="description" content="Create a Green KSA account to take the environmental survey and share ratings.">
+    <link rel="icon" href="images/saudi-green-initiative-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Green KSA home">
+                <img src="images/saudi-green-initiative-logo.png" alt="Saudi Green Initiative logo">
+                <span class="brand-text">
+                    <span class="brand-name">Green KSA</span>
+                    <span class="brand-tag">Sustainability &amp; Vision 2030</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="initiatives.html">Initiatives</a></li>
+                    <li><a href="survey.html">Survey</a></li>
+                    <li><a href="feedback.html">Ratings</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li data-auth="guest"><a href="signup.html" aria-current="page">Sign Up</a></li>
+                    <li data-auth="guest"><a href="signin.html" class="nav-cta">Sign In</a></li>
+                    <li data-auth="user" hidden><span class="nav-user">Hi, <strong data-username></strong></span></li>
+                    <li data-auth="user" hidden><button type="button" class="nav-signout" data-signout>Sign Out</button></li>
+                </ul>
+            </nav>
+            <img class="uni-logo" src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-banner">
+            <div class="container">
+                <span class="eyebrow">Join Green KSA</span>
+                <h1>Create a New Account</h1>
+                <p>Join us to adopt sustainable practices and protect the environment.</p>
+            </div>
+        </section>
+
+        <div class="container form-page">
+            <div class="form-shell">
+                <aside class="form-aside">
+                    <div class="card">
+                        <h2>Why sign up?</h2>
+                        <ul class="check-list">
+                            <li>Take the Environmental Awareness Survey</li>
+                            <li>Rate Green KSA and leave a comment</li>
+                            <li>Sign in any time with your username</li>
+                        </ul>
+                        <p>Your details stay private: other visitors only ever see your username next to your comments.</p>
+                    </div>
+                </aside>
+
+                <div class="form-container">
+                    <h2>Your details</h2>
+                    <p class="required-note">Fields marked with <span class="required">*</span> are required.</p>
+
+                    <form id="signupForm" novalidate>
+                        <h3 class="form-section-title">Personal Details</h3>
+                        <div class="form-group">
+                            <label for="name">Full Name <span class="required">*</span></label>
+                            <input type="text" id="name" name="name" class="field" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+                            <p class="field-error" id="name-error"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input type="date" id="dob" name="dob" class="field" required aria-describedby="dob-error">
+                            <p class="field-error" id="dob-error"></p>
+                        </div>
+                        <fieldset class="form-group choice-group" id="gender" aria-describedby="gender-error">
+                            <legend>Gender <span class="required">*</span></legend>
+                            <div class="choice-row">
+                            <span class="choice"><input type="radio" id="male" name="gender" value="Male"><label for="male">Male</label></span>
+                            <span class="choice"><input type="radio" id="female" name="gender" value="Female"><label for="female">Female</label></span>
+                            </div>
+                            <p class="field-error" id="gender-error"></p>
+                        </fieldset>
+
+                        <h3 class="form-section-title">Study Details</h3>
+                        <div class="form-group">
+                            <label for="level">Academic Level <span class="required">*</span></label>
+                            <select id="level" name="level" class="field" required aria-describedby="level-error">
+                                <option value="">Select level...</option>
+                                <option value="Freshman">Freshman</option>
+                                <option value="Sophomore">Sophomore</option>
+                                <option value="Junior">Junior</option>
+                                <option value="Senior">Senior</option>
+                            </select>
+                            <p class="field-error" id="level-error"></p>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="college">College <span class="required">*</span></label>
+                                <input type="text" id="college" name="college" class="field" placeholder="e.g. Computer and Information Sciences" maxlength="120" required aria-describedby="college-error">
+                                <p class="field-error" id="college-error"></p>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">Home City <span class="required">*</span></label>
+                                <input type="text" id="city" name="city" class="field" placeholder="e.g. Riyadh" autocomplete="address-level2" maxlength="60" required aria-describedby="city-error">
+                                <p class="field-error" id="city-error"></p>
+                            </div>
+                        </div>
+                        <fieldset class="form-group choice-group" id="interests" aria-describedby="interests-hint interests-error">
+                            <legend>Environmental Interests <span class="required">*</span></legend>
+                            <p class="field-hint" id="interests-hint">Choose at least one.</p>
+                            <div class="choice-grid">
+                            <span class="choice"><input type="checkbox" id="recycling" name="interests" value="Recycling"><label for="recycling">Recycling</label></span>
+                            <span class="choice"><input type="checkbox" id="renewable" name="interests" value="Renewable Energy"><label for="renewable">Renewable Energy</label></span>
+                            <span class="choice"><input type="checkbox" id="wildlife" name="interests" value="Wildlife"><label for="wildlife">Wildlife Protection</label></span>
+                            <span class="choice"><input type="checkbox" id="water" name="interests" value="Water Conservation"><label for="water">Water Conservation</label></span>
+                            </div>
+                            <p class="field-error" id="interests-error"></p>
+                        </fieldset>
+
+                        <h3 class="form-section-title">Account Details</h3>
+                        <div class="form-group">
+                            <label for="username">Username <span class="required">*</span></label>
+                            <p class="field-hint" id="username-hint">3-20 characters: letters, numbers, dots or underscores. You will use it to sign in.</p>
+                            <input type="text" id="username" name="username" class="field" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" required aria-describedby="username-hint username-error">
+                            <p class="field-error" id="username-error"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password <span class="required">*</span></label>
+                            <input type="password" id="password" name="password" class="field" autocomplete="new-password" maxlength="72" required aria-describedby="password-rules password-error">
+                            <ul class="password-rules" id="password-rules" aria-label="Password rules">
+                                <li id="rule-length">At least 8 characters</li>
+                                <li id="rule-number">At least one number (0-9)</li>
+                                <li id="rule-upper">At least one uppercase letter (A-Z)</li>
+                            </ul>
+                            <p class="field-error" id="password-error" aria-live="polite"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">Re-enter Password <span class="required">*</span></label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="field" autocomplete="new-password" maxlength="72" required aria-describedby="confirmPassword-error">
+                            <p class="field-error" id="confirmPassword-error" aria-live="polite"></p>
+                        </div>
+                        <div class="form-group">
+                            <label for="captchaInput">CAPTCHA <span class="required">*</span></label>
+                            <p class="field-hint" id="captcha-hint">Type the 6 characters shown in the picture. Letters are not case-sensitive.</p>
+                            <div class="captcha-row">
+                                <div class="captcha-image" id="captchaImage" role="img" aria-label="CAPTCHA picture">Loading code...</div>
+                                <button type="button" class="small-btn" id="newCaptchaBtn">New code</button>
+                            </div>
+                            <input type="text" id="captchaInput" name="captcha" class="field captcha-field" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" required aria-describedby="captcha-hint captchaInput-error">
+                            <p class="field-error" id="captchaInput-error"></p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn" id="signupBtn">Sign Up</button>
+                        <div class="form-message" id="signupMessage" role="status" aria-live="polite"></div>
+                    </form>
+                    <p class="form-footer-link">Already have an account? <a href="signin.html">Sign in here</a></p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+                        <strong>Green KSA</strong>
+                    </div>
+                    <p>A student website about sustainable living in Saudi Arabia and the environmental goals of Vision 2030.</p>
+                </div>
+                <div>
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="initiatives.html">Green Initiatives</a></li>
+                        <li><a href="survey.html">Environmental Survey</a></li>
+                        <li><a href="feedback.html">Ratings &amp; Feedback</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="signup.html">Create an account</a></li>
+                        <li><a href="signin.html">Sign in</a></li>
+                        <li><button type="button" class="chip chip-light" data-open-chat style="margin-top:6px">Ask Green KSA</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Green KSA - Imam Mohammad Ibn Saud Islamic University. All rights reserved.</p>
+                <p>IS337 Application Development Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/form-helpers.js"></script>
+    <script src="js/signup.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

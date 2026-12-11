@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green KSA | Sign In</title>
+    <meta name="description" content="Sign in to Green KSA with your username and password.">
+    <link rel="icon" href="images/saudi-green-initiative-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Green KSA home">
+                <img src="images/saudi-green-initiative-logo.png" alt="Saudi Green Initiative logo">
+                <span class="brand-text">
+                    <span class="brand-name">Green KSA</span>
+                    <span class="brand-tag">Sustainability &amp; Vision 2030</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="initiatives.html">Initiatives</a></li>
+                    <li><a href="survey.html">Survey</a></li>
+                    <li><a href="feedback.html">Ratings</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li data-auth="guest"><a href="signup.html">Sign Up</a></li>
+                    <li data-auth="guest"><a href="signin.html" aria-current="page" class="nav-cta">Sign In</a></li>
+                    <li data-auth="user" hidden><span class="nav-user">Hi, <strong data-username></strong></span></li>
+                    <li data-auth="user" hidden><button type="button" class="nav-signout" data-signout>Sign Out</button></li>
+                </ul>
+            </nav>
+            <img class="uni-logo" src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-banner">
+            <div class="container">
+                <span class="eyebrow">Welcome back</span>
+                <h1>Sign In</h1>
+                <p>Sign in with your username to take the Environmental Awareness Survey.</p>
+            </div>
+        </section>
+
+        <div class="container form-page">
+            <div class="form-container narrow">
+                <h2>Account details</h2>
+                <p class="required-note">Fields marked with <span class="required">*</span> are required.</p>
+                <form id="signinForm" novalidate>
+                    <div class="form-group">
+                        <label for="username">Username <span class="required">*</span></label>
+                        <input type="text" id="username" name="username" class="field" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" required aria-describedby="username-error">
+                        <p class="field-error" id="username-error"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <input type="password" id="password" name="password" class="field" autocomplete="current-password" maxlength="72" required aria-describedby="password-error">
+                        <p class="field-error" id="password-error"></p>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn" id="signinBtn">Sign In</button>
+                    <div class="form-message" id="signinMessage" role="status" aria-live="polite"></div>
+                </form>
+                <p class="form-footer-link">Don't have an account? <a href="signup.html">Register here</a></p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+                        <strong>Green KSA</strong>
+                    </div>
+                    <p>A student website about sustainable living in Saudi Arabia and the environmental goals of Vision 2030.</p>
+                </div>
+                <div>
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="initiatives.html">Green Initiatives</a></li>
+                        <li><a href="survey.html">Environmental Survey</a></li>
+                        <li><a href="feedback.html">Ratings &amp; Feedback</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="signup.html">Create an account</a></li>
+                        <li><a href="signin.html">Sign in</a></li>
+                        <li><button type="button" class="chip chip-light" data-open-chat style="margin-top:6px">Ask Green KSA</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Green KSA - Imam Mohammad Ibn Saud Islamic University. All rights reserved.</p>
+                <p>IS337 Application Development Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/form-helpers.js"></script>
+    <script src="js/signin.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

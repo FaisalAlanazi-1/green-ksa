@@ -1,0 +1,21 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase/.branches/
+.claude/
+.vercel/
+
+# Submission documents and private records (never published)
+*.docx
+*.pdf
+report/
+private/
+*.csv
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

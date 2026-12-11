@@ -1,0 +1,11 @@
+# Minimal Supabase CLI configuration for Green KSA.
+project_id = "green-ksa"
+
+[functions.captcha]
+verify_jwt = false
+
+[functions.register]
+verify_jwt = false
+
+[functions.ask-green-ksa]
+verify_jwt = false

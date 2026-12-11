@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green KSA | About Us</title>
+    <meta name="description" content="Meet the team of students who developed Green KSA.">
+    <link rel="icon" href="images/saudi-green-initiative-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Green KSA home">
+                <img src="images/saudi-green-initiative-logo.png" alt="Saudi Green Initiative logo">
+                <span class="brand-text">
+                    <span class="brand-name">Green KSA</span>
+                    <span class="brand-tag">Sustainability &amp; Vision 2030</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="initiatives.html">Initiatives</a></li>
+                    <li><a href="survey.html">Survey</a></li>
+                    <li><a href="feedback.html">Ratings</a></li>
+                    <li><a href="about.html" aria-current="page">About Us</a></li>
+                    <li data-auth="guest"><a href="signup.html">Sign Up</a></li>
+                    <li data-auth="guest"><a href="signin.html" class="nav-cta">Sign In</a></li>
+                    <li data-auth="user" hidden><span class="nav-user">Hi, <strong data-username></strong></span></li>
+                    <li data-auth="user" hidden><button type="button" class="nav-signout" data-signout>Sign Out</button></li>
+                </ul>
+            </nav>
+            <img class="uni-logo" src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-banner">
+            <div class="container">
+                <span class="eyebrow">About Us</span>
+                <h1>The team behind Green KSA</h1>
+                <p>Green KSA was developed by Information Systems students at Imam Mohammad Ibn Saud Islamic University for the IS337 Application Development course.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="team-title">
+            <div class="container">
+                <h2 class="visually-hidden" id="team-title">Developer profiles</h2>
+                <div class="slideshow" aria-roledescription="carousel" aria-label="Developer profiles">
+                    <div class="slides" aria-live="polite">
+                    <article class="slide active" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 of 3">
+                        <div class="slide-avatar" aria-hidden="true">IA</div>
+                        <div>
+                            <p class="slide-counter">Developer 1 of 3</p>
+                            <h2>Ibrahem bin Abdulaziz Alyousef</h2>
+                            <p>Developer of the Green KSA website.</p>
+                            <dl>
+                                <dt>Education</dt><dd>Student, College of Computer and Information Sciences, Imam Mohammad Ibn Saud Islamic University (IS337 Application Development, Section 172)</dd>
+                                <dt>Degree</dt><dd><span class="todo">To be completed by the team</span></dd>
+                                <dt>Interests</dt><dd><span class="todo">To be completed by the team</span></dd>
+                                <dt>Role</dt><dd><span class="todo">To be completed by the team</span></dd>
+                            </dl>
+                        </div>
+                    </article>
+                    <article class="slide" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 of 3" hidden>
+                        <div class="slide-avatar" aria-hidden="true">MB</div>
+                        <div>
+                            <p class="slide-counter">Developer 2 of 3</p>
+                            <h2>Mohammed Abdulrahman Bin Ateeq</h2>
+                            <p>Developer of the Green KSA website.</p>
+                            <dl>
+                                <dt>Education</dt><dd>Student, College of Computer and Information Sciences, Imam Mohammad Ibn Saud Islamic University (IS337 Application Development, Section 173)</dd>
+                                <dt>Degree</dt><dd><span class="todo">To be completed by the team</span></dd>
+                                <dt>Interests</dt><dd><span class="todo">To be completed by the team</span></dd>
+                                <dt>Role</dt><dd><span class="todo">To be completed by the team</span></dd>
+                            </dl>
+                        </div>
+                    </article>
+                    <article class="slide" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 of 3" hidden>
+                        <div class="slide-avatar" aria-hidden="true">FA</div>
+                        <div>
+                            <p class="slide-counter">Developer 3 of 3</p>
+                            <h2>Faisal Awad Alanazi</h2>
+                            <p>Developer of the Green KSA website.</p>
+                            <dl>
+                                <dt>Education</dt><dd>Student, College of Computer and Information Sciences, Imam Mohammad Ibn Saud Islamic University (IS337 Application Development, Section 173)</dd>
+                                <dt>Degree</dt><dd><span class="todo">To be completed by the team</span></dd>
+                                <dt>Interests</dt><dd><span class="todo">To be completed by the team</span></dd>
+                                <dt>Role</dt><dd><span class="todo">To be completed by the team</span></dd>
+                            </dl>
+                        </div>
+                    </article>
+                    </div>
+                    <div class="slide-controls">
+                        <button type="button" class="slide-arrow" id="prevSlide" aria-label="Previous developer">&#8249;</button>
+                        <div class="dots">
+                        <button type="button" class="dot" data-slide="1" aria-label="Show developer 1" aria-current="true"></button>
+                        <button type="button" class="dot" data-slide="2" aria-label="Show developer 2"></button>
+                        <button type="button" class="dot" data-slide="3" aria-label="Show developer 3"></button>
+                        </div>
+                        <button type="button" class="slide-arrow" id="nextSlide" aria-label="Next developer">&#8250;</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" aria-labelledby="project-title">
+            <div class="container grid grid-3">
+                <article class="card reveal">
+                    <h3 id="project-title">Our goal</h3>
+                    <p>Share simple, practical ways to live more sustainably and connect them with the environmental goals of Saudi Vision 2030.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>What we built</h3>
+                    <p>Registration and sign-in, an environmental survey, public ratings and comments, and the Ask Green KSA assistant.</p>
+                </article>
+                <article class="card reveal">
+                    <h3>How it works</h3>
+                    <p>HTML, CSS and JavaScript in the browser, with Supabase for accounts, the database and server functions.</p>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+                        <strong>Green KSA</strong>
+                    </div>
+                    <p>A student website about sustainable living in Saudi Arabia and the environmental goals of Vision 2030.</p>
+                </div>
+                <div>
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="initiatives.html">Green Initiatives</a></li>
+                        <li><a href="survey.html">Environmental Survey</a></li>
+                        <li><a href="feedback.html">Ratings &amp; Feedback</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="signup.html">Create an account</a></li>
+                        <li><a href="signin.html">Sign in</a></li>
+                        <li><button type="button" class="chip chip-light" data-open-chat style="margin-top:6px">Ask Green KSA</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Green KSA - Imam Mohammad Ibn Saud Islamic University. All rights reserved.</p>
+                <p>IS337 Application Development Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/about.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green KSA | Environmental Awareness Survey</title>
+    <meta name="description" content="A short environmental awareness survey about sustainability and green practices.">
+    <link rel="icon" href="images/saudi-green-initiative-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Green KSA home">
+                <img src="images/saudi-green-initiative-logo.png" alt="Saudi Green Initiative logo">
+                <span class="brand-text">
+                    <span class="brand-name">Green KSA</span>
+                    <span class="brand-tag">Sustainability &amp; Vision 2030</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="initiatives.html">Initiatives</a></li>
+                    <li><a href="survey.html" aria-current="page">Survey</a></li>
+                    <li><a href="feedback.html">Ratings</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li data-auth="guest"><a href="signup.html">Sign Up</a></li>
+                    <li data-auth="guest"><a href="signin.html" class="nav-cta">Sign In</a></li>
+                    <li data-auth="user" hidden><span class="nav-user">Hi, <strong data-username></strong></span></li>
+                    <li data-auth="user" hidden><button type="button" class="nav-signout" data-signout>Sign Out</button></li>
+                </ul>
+            </nav>
+            <img class="uni-logo" src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-banner">
+            <div class="container">
+                <span class="eyebrow">Environmental Awareness Survey</span>
+                <h1>Tell us about your green habits</h1>
+                <p>Help us learn about your interests and green habits. It takes less than 2 minutes.</p>
+            </div>
+        </section>
+
+        <div class="container form-page">
+            <div class="form-container narrow" style="max-width:760px">
+                <div class="notice" id="surveyGate" hidden>
+                    <h2>Please sign in to take the survey</h2>
+                    <p>The survey is for registered users. If you do not have an account yet, register first and then sign in.</p>
+                    <div class="cta-actions">
+                        <a class="btn btn-primary" href="signin.html">Sign in</a>
+                        <a class="btn btn-outline" href="signup.html">Register first</a>
+                    </div>
+                </div>
+                <div class="notice welcome" id="surveyWelcome" hidden>
+                    <h2>Welcome, <span data-username></span>!</h2>
+                    <p style="margin:0">You are signed in. Please answer the questions below.</p>
+                </div>
+                <p class="loading-state" id="surveyLoading">Checking your sign-in...</p>
+
+                <div id="surveyArea" hidden>
+                    <p class="required-note">Questions marked with <span class="required">*</span> are required.</p>
+                    <form id="surveyForm" novalidate>
+                        <div class="selection-block" id="selection" aria-describedby="selection-hint selection-error">
+                            <p class="field-hint" id="selection-hint">Questions 1 and 2: select <strong>at least one</strong> topic or practice in total. <span class="required">*</span></p>
+                            <fieldset class="form-group choice-group">
+                                <legend>1. Which environmental topics interest you most?</legend>
+                                <div class="choice-grid">
+                            <span class="choice"><input type="checkbox" id="topic-water" name="topics" value="Water Conservation"><label for="topic-water">Water Conservation</label></span>
+                            <span class="choice"><input type="checkbox" id="topic-energy" name="topics" value="Energy Saving"><label for="topic-energy">Energy Saving</label></span>
+                            <span class="choice"><input type="checkbox" id="topic-recycling" name="topics" value="Recycling"><label for="topic-recycling">Recycling</label></span>
+                            <span class="choice"><input type="checkbox" id="topic-wildlife" name="topics" value="Wildlife Protection"><label for="topic-wildlife">Wildlife Protection</label></span>
+                            <span class="choice"><input type="checkbox" id="topic-trees" name="topics" value="Tree Planting"><label for="topic-trees">Tree Planting</label></span>
+                            <span class="choice"><input type="checkbox" id="topic-renewable" name="topics" value="Renewable Energy"><label for="topic-renewable">Renewable Energy</label></span>
+                                </div>
+                            </fieldset>
+                            <fieldset class="form-group choice-group">
+                                <legend>2. Which sustainable practices do you already follow?</legend>
+                                <div class="choice-grid choice-grid-wide">
+                            <span class="choice"><input type="checkbox" id="practice-tap" name="practices" value="Turn off the tap"><label for="practice-tap">I turn off the tap when I am not using water</label></span>
+                            <span class="choice"><input type="checkbox" id="practice-lights" name="practices" value="Switch off lights"><label for="practice-lights">I switch off lights and devices</label></span>
+                            <span class="choice"><input type="checkbox" id="practice-sort" name="practices" value="Sort waste"><label for="practice-sort">I sort my waste for recycling</label></span>
+                            <span class="choice"><input type="checkbox" id="practice-bag" name="practices" value="Reusable bag"><label for="practice-bag">I use a reusable shopping bag</label></span>
+                            <span class="choice"><input type="checkbox" id="practice-transport" name="practices" value="Public transport"><label for="practice-transport">I use public transport or walk</label></span>
+                                </div>
+                            </fieldset>
+                            <p class="selection-count" id="selectionCount" aria-live="polite">No topics or practices selected yet.</p>
+                            <p class="field-error" id="selection-error"></p>
+                        </div>
+
+                        <fieldset class="form-group choice-group" id="recycle" aria-describedby="recycle-error">
+                            <legend>3. How often do you recycle? <span class="required">*</span></legend>
+                            <div class="choice-row">
+                            <span class="choice"><input type="radio" id="always" name="recycle" value="Always"><label for="always">Always</label></span>
+                            <span class="choice"><input type="radio" id="sometimes" name="recycle" value="Sometimes"><label for="sometimes">Sometimes</label></span>
+                            <span class="choice"><input type="radio" id="never" name="recycle" value="Never"><label for="never">Never</label></span>
+                            </div>
+                            <p class="field-error" id="recycle-error"></p>
+                        </fieldset>
+
+                        <div class="form-group">
+                            <label for="awareness">4. How well do you know the Saudi Green Initiative? <span class="required">*</span></label>
+                            <select id="awareness" name="awareness" class="field" required aria-describedby="awareness-error">
+                                <option value="">Select...</option>
+                                <option value="Very well">Very well</option>
+                                <option value="A little">A little</option>
+                                <option value="Not at all">Not at all</option>
+                            </select>
+                            <p class="field-error" id="awareness-error"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedback">5. Your feedback and ideas <span class="required">*</span></label>
+                            <p class="field-hint" id="feedback-hint">Write at least 10 characters (maximum 500).</p>
+                            <textarea id="feedback" name="feedback" rows="5" class="field" maxlength="500" required aria-describedby="feedback-hint feedback-count feedback-error"></textarea>
+                            <p class="char-count" id="feedback-count">0 / 500 characters</p>
+                            <p class="field-error" id="feedback-error"></p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn" id="surveyBtn">Submit Survey</button>
+                        <div class="form-message" id="surveyMessage" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+                        <strong>Green KSA</strong>
+                    </div>
+                    <p>A student website about sustainable living in Saudi Arabia and the environmental goals of Vision 2030.</p>
+                </div>
+                <div>
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="initiatives.html">Green Initiatives</a></li>
+                        <li><a href="survey.html">Environmental Survey</a></li>
+                        <li><a href="feedback.html">Ratings &amp; Feedback</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="signup.html">Create an account</a></li>
+                        <li><a href="signin.html">Sign in</a></li>
+                        <li><button type="button" class="chip chip-light" data-open-chat style="margin-top:6px">Ask Green KSA</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Green KSA - Imam Mohammad Ibn Saud Islamic University. All rights reserved.</p>
+                <p>IS337 Application Development Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/form-helpers.js"></script>
+    <script src="js/survey.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

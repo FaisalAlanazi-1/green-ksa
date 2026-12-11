@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green KSA | Sustainability & Vision 2030</title>
+    <meta name="description" content="Green KSA helps people in Saudi Arabia live greener: practical tips, the Saudi Green Horizons, an environmental survey and the Ask Green KSA assistant.">
+    <link rel="icon" href="images/saudi-green-initiative-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Green KSA home">
+                <img src="images/saudi-green-initiative-logo.png" alt="Saudi Green Initiative logo">
+                <span class="brand-text">
+                    <span class="brand-name">Green KSA</span>
+                    <span class="brand-tag">Sustainability &amp; Vision 2030</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="initiatives.html">Initiatives</a></li>
+                    <li><a href="survey.html">Survey</a></li>
+                    <li><a href="feedback.html">Ratings</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li data-auth="guest"><a href="signup.html">Sign Up</a></li>
+                    <li data-auth="guest"><a href="signin.html" class="nav-cta">Sign In</a></li>
+                    <li data-auth="user" hidden><span class="nav-user">Hi, <strong data-username></strong></span></li>
+                    <li data-auth="user" hidden><button type="button" class="nav-signout" data-signout>Sign Out</button></li>
+                </ul>
+            </nav>
+            <img class="uni-logo" src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="hero" aria-labelledby="hero-title">
+            <img class="hero-media" src="images/background.jpg" alt="" fetchpriority="high">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow">Sustainability &amp; Vision 2030</span>
+                    <h1 id="hero-title">Live greener across the Kingdom.</h1>
+                    <p class="lead">Green KSA brings together simple daily habits, the Saudi Green Horizons and a short survey, so every visitor can take part in a cleaner, healthier Saudi Arabia.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-light" href="initiatives.html">Explore Green Initiatives</a>
+                        <button type="button" class="btn btn-ghost" data-open-chat>Ask Green KSA</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="about-green-ksa" aria-labelledby="about-title">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Why it matters</span>
+                    <h2 id="about-title">Sustainability starts with everyday choices</h2>
+                </div>
+                <div class="grid grid-2">
+                    <article class="card reveal">
+                        <div class="card-icon" aria-hidden="true">&#127793;</div>
+                        <h3>Sustainability in Saudi Arabia</h3>
+                        <p>Sustainability means meeting our needs today without harming the needs of future generations. In Saudi Arabia, people, schools, and companies are working together to use resources wisely and keep the environment clean.</p>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-icon" aria-hidden="true">&#128167;</div>
+                        <h3>Why Protect Natural Resources?</h3>
+                        <p>Water, land, plants, and animals are very valuable, especially in a desert country. When we protect them, we keep the air clean, save water for the future, and help wildlife survive. Small daily actions, like saving water and recycling, can make a big difference when everyone takes part.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="vision-2030" aria-labelledby="vision-title">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">National direction</span>
+                    <h2 id="vision-title">Vision 2030 and the Saudi Green Initiative</h2>
+                    <p>Saudi Vision 2030 is the national plan for the future of the Kingdom. One of its goals is a healthy and sustainable environment.</p>
+                    <p>The Saudi Green Initiative supports this goal. It works on:</p>
+                    <ul class="check-list">
+                        <li>Planting trees</li>
+                        <li>Protecting land and sea areas</li>
+                        <li>Reducing pollution</li>
+                        <li>Using more clean energy</li>
+                    </ul>
+                    <a class="btn btn-primary" href="initiatives.html#horizons">See the Green Horizons</a>
+                </div>
+                <div class="split-media reveal">
+                    <img src="images/mountain.jpg" alt="Green mountains in the south-west of Saudi Arabia" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="horizons-title">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Selected initiatives</span>
+                    <h2 id="horizons-title">Four Green Horizons</h2>
+                    <p class="lead">Saudi Arabia has many different environments. Each one needs care and protection.</p>
+                </div>
+                <div class="grid grid-4">
+                    <a class="horizon-card reveal" href="initiatives.html#marine">
+                        <img src="images/marine.jpg" alt="" loading="lazy">
+                        <div class="horizon-text"><h3>Marine</h3><p>Coral reefs, turtles and mangroves of the Red Sea and Arabian Gulf.</p></div>
+                    </a>
+                    <a class="horizon-card reveal" href="initiatives.html#desert">
+                        <img src="images/desert.jpg" alt="" loading="lazy">
+                        <div class="horizon-text"><h3>Desert</h3><p>Native trees and the Arabian oryx against desertification.</p></div>
+                    </a>
+                    <a class="horizon-card reveal" href="initiatives.html#mountain">
+                        <img src="images/mountain.jpg" alt="" loading="lazy">
+                        <div class="horizon-text"><h3>Mountain</h3><p>Forests and juniper trees of Asir and Al-Baha.</p></div>
+                    </a>
+                    <a class="horizon-card reveal" href="initiatives.html#urban">
+                        <img src="images/urban.jpg" alt="" loading="lazy">
+                        <div class="horizon-text"><h3>Urban</h3><p>Green parks, public transport and recycling in our cities.</p></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" aria-labelledby="survey-title">
+            <div class="container">
+                <div class="cta-band reveal">
+                    <div>
+                        <span class="eyebrow">Environmental survey</span>
+                        <h2 id="survey-title">Share your green habits</h2>
+                        <p>Create a free account, sign in and answer five short questions about the topics you care about and the practices you already follow.</p>
+                    </div>
+                    <div class="cta-actions">
+                        <a class="btn btn-light" href="survey.html">Take the survey</a>
+                        <a class="btn btn-ghost" href="signup.html">Create an account</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark" aria-labelledby="ask-title">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">AI assistant</span>
+                    <h2 id="ask-title">Ask Green KSA</h2>
+                    <p class="lead">Ask a question about this website and get a short answer with a link to the page it came from. Ask Green KSA only answers from Green KSA's own content.</p>
+                    <div class="example-questions">
+                        <button type="button" class="chip" data-ask="Which initiatives on this website are about water conservation?">Which initiatives are about water conservation?</button>
+                        <button type="button" class="chip" data-ask="What does the Desert Horizon do?">What does the Desert Horizon do?</button>
+                        <button type="button" class="chip" data-ask="How can I save energy at home?">How can I save energy at home?</button>
+                    </div>
+                </div>
+                <div class="reveal">
+                    <div class="card">
+                        <h3>Ratings &amp; Feedback</h3>
+                        <p>See what other visitors think of Green KSA and add your own star rating and comment.</p>
+                        <div class="stat-row" aria-live="polite">
+                            <div class="stat"><strong data-home-average>&ndash;</strong><span>Average rating</span></div>
+                            <div class="stat"><strong data-home-count>&ndash;</strong><span>Reviews</span></div>
+                        </div>
+                        <p style="margin-top:18px"><a class="btn btn-primary" href="feedback.html">Read the reviews</a></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+                        <strong>Green KSA</strong>
+                    </div>
+                    <p>A student website about sustainable living in Saudi Arabia and the environmental goals of Vision 2030.</p>
+                </div>
+                <div>
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="initiatives.html">Green Initiatives</a></li>
+                        <li><a href="survey.html">Environmental Survey</a></li>
+                        <li><a href="feedback.html">Ratings &amp; Feedback</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="signup.html">Create an account</a></li>
+                        <li><a href="signin.html">Sign in</a></li>
+                        <li><button type="button" class="chip chip-light" data-open-chat style="margin-top:6px">Ask Green KSA</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Green KSA - Imam Mohammad Ibn Saud Islamic University. All rights reserved.</p>
+                <p>IS337 Application Development Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

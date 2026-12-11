@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green KSA | Ratings & Feedback</title>
+    <meta name="description" content="Read star ratings and comments from Green KSA visitors and add your own.">
+    <link rel="icon" href="images/saudi-green-initiative-logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="Green KSA home">
+                <img src="images/saudi-green-initiative-logo.png" alt="Saudi Green Initiative logo">
+                <span class="brand-text">
+                    <span class="brand-name">Green KSA</span>
+                    <span class="brand-tag">Sustainability &amp; Vision 2030</span>
+                </span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+            <nav class="main-nav" id="main-nav" aria-label="Main">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="initiatives.html">Initiatives</a></li>
+                    <li><a href="survey.html">Survey</a></li>
+                    <li><a href="feedback.html" aria-current="page">Ratings</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li data-auth="guest"><a href="signup.html">Sign Up</a></li>
+                    <li data-auth="guest"><a href="signin.html" class="nav-cta">Sign In</a></li>
+                    <li data-auth="user" hidden><span class="nav-user">Hi, <strong data-username></strong></span></li>
+                    <li data-auth="user" hidden><button type="button" class="nav-signout" data-signout>Sign Out</button></li>
+                </ul>
+            </nav>
+            <img class="uni-logo" src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+        </div>
+    </header>
+
+    <main id="main">
+
+        <section class="page-banner">
+            <div class="container">
+                <span class="eyebrow">Community</span>
+                <h1>Ratings &amp; Feedback</h1>
+                <p>See what visitors think of Green KSA. Signed-in users can add a star rating and a comment.</p>
+            </div>
+        </section>
+
+        <div class="container form-page">
+            <div class="form-shell">
+                <div class="form-container" style="align-self:start">
+                    <h2>Rate Green KSA</h2>
+                    <div class="notice" id="feedbackGate" hidden style="margin:12px 0 0">
+                        <p style="margin:0 0 10px">Please sign in to add a rating. Anyone can read the reviews.</p>
+                        <div class="cta-actions">
+                            <a class="btn btn-primary" href="signin.html">Sign in</a>
+                            <a class="btn btn-outline" href="signup.html">Register</a>
+                        </div>
+                    </div>
+                    <form id="feedbackForm" novalidate hidden>
+                        <p class="required-note">Posting as <strong data-username></strong>. Fields marked with <span class="required">*</span> are required.</p>
+                        <fieldset class="form-group choice-group" id="rating" aria-describedby="rating-error">
+                            <legend>Your rating (1-5 stars) <span class="required">*</span></legend>
+                            <div class="star-input">
+                                <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="5 stars" aria-label="5 stars">&#9733;</label>
+                                <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="4 stars" aria-label="4 stars">&#9733;</label>
+                                <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="3 stars" aria-label="3 stars">&#9733;</label>
+                                <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="2 stars" aria-label="2 stars">&#9733;</label>
+                                <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="1 star" aria-label="1 star">&#9733;</label>
+                            </div>
+                            <p class="star-caption" id="ratingCaption" aria-live="polite">No rating selected.</p>
+                            <p class="field-error" id="rating-error"></p>
+                        </fieldset>
+                        <div class="form-group">
+                            <label for="comment">Your comment <span class="required">*</span></label>
+                            <textarea id="comment" name="comment" class="field" rows="4" maxlength="500" required aria-describedby="comment-count comment-error"></textarea>
+                            <p class="char-count" id="comment-count">0 / 500 characters</p>
+                            <p class="field-error" id="comment-error"></p>
+                        </div>
+                        <button type="submit" class="btn btn-primary submit-btn" id="feedbackBtn">Post rating</button>
+                        <div class="form-message" id="feedbackMessage" role="status" aria-live="polite"></div>
+                    </form>
+                </div>
+
+                <section aria-labelledby="reviews-title">
+                    <div class="card" style="margin-bottom:18px">
+                        <h2 id="reviews-title" style="font-size:1.5rem">What visitors say</h2>
+                        <div class="rating-summary">
+                            <div>
+                                <div class="rating-big" id="avgRating">&ndash;</div>
+                                <div class="stars" id="avgStars" aria-hidden="true"></div>
+                                <p class="star-caption" id="ratingCount" aria-live="polite">Loading reviews...</p>
+                            </div>
+                            <div class="rating-bars" id="ratingBars"></div>
+                        </div>
+                    </div>
+                    <ul class="feedback-list" id="feedbackList" aria-live="polite">
+                        <li class="loading-state">Loading reviews...</li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/imam-university-logo.png" alt="Imam Mohammad Ibn Saud Islamic University logo">
+                        <strong>Green KSA</strong>
+                    </div>
+                    <p>A student website about sustainable living in Saudi Arabia and the environmental goals of Vision 2030.</p>
+                </div>
+                <div>
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="initiatives.html">Green Initiatives</a></li>
+                        <li><a href="survey.html">Environmental Survey</a></li>
+                        <li><a href="feedback.html">Ratings &amp; Feedback</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Account</h2>
+                    <ul>
+                        <li><a href="signup.html">Create an account</a></li>
+                        <li><a href="signin.html">Sign in</a></li>
+                        <li><button type="button" class="chip chip-light" data-open-chat style="margin-top:6px">Ask Green KSA</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Green KSA - Imam Mohammad Ibn Saud Islamic University. All rights reserved.</p>
+                <p>IS337 Application Development Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/form-helpers.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
