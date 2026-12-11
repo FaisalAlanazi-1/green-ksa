@@ -6,8 +6,9 @@
 // 4. Validates the answer and attaches source links from the knowledge base.
 // It has no database access, no web browsing and cannot change anything.
 // Arabic questions (or lang "ar" from the Arabic site) are answered in Arabic.
+// Every reply also returns up to 4 suggested questions about the site.
 import {
-  buildPrompt, detectLang, extractiveAnswer, MAX_QUESTION_LENGTH, MESSAGES, plan, sourcesFor, validateModelOutput,
+  buildPrompt, detectLang, extractiveAnswer, MAX_QUESTION_LENGTH, MESSAGES, plan, sourcesFor, suggestionsFor, validateModelOutput,
 } from "./chat-logic.ts";
 
 const DEFAULT_ORIGINS = "http://localhost:8000,http://127.0.0.1:8000,https://green-ksa.vercel.app";
@@ -68,7 +69,7 @@ Deno.serve(async (req) => {
   const lang = detectLang(message, siteLang);
   const decision = plan(message, lang);
   if (decision.kind !== "answer") {
-    return reply(req, 200, { answer: decision.reply, sources: [], type: decision.kind });
+    return reply(req, 200, { answer: decision.reply, sources: [], type: decision.kind, suggestions: suggestionsFor([], lang) });
   }
 
   const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
@@ -88,12 +89,15 @@ Deno.serve(async (req) => {
     result = extractiveAnswer(decision.passages, lang);
   }
 
-  if (!result) return reply(req, 200, { answer: MESSAGES[lang].notFound, sources: [], type: "not_found" });
+  const fallbackSuggestions = suggestionsFor(decision.passages.map((p) => p.id), lang);
+  if (!result) return reply(req, 200, { answer: MESSAGES[lang].notFound, sources: [], type: "not_found", suggestions: fallbackSuggestions });
 
   const sources = sourcesFor(result.sourceIds, decision.passages, lang);
-  if (sources.length === 0) return reply(req, 200, { answer: MESSAGES[lang].notFound, sources: [], type: "not_found" });
+  if (sources.length === 0) return reply(req, 200, { answer: MESSAGES[lang].notFound, sources: [], type: "not_found", suggestions: fallbackSuggestions });
 
   let answer = result.answer;
   if (decision.skippedPart) answer += MESSAGES[lang].skipped;
-  return reply(req, 200, { answer, sources, type: "answer", mode, lang });
+  // Suggested next questions (shown as buttons under the chat) come from the knowledge base.
+  const suggestions = suggestionsFor(result.sourceIds, lang);
+  return reply(req, 200, { answer, sources, type: "answer", mode, lang, suggestions });
 });

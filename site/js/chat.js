@@ -9,10 +9,12 @@
 (function () {
     var MAX_LENGTH = 300;
     var EXAMPLES = [
-        t("Which initiatives on this website are about water conservation?"),
+        t("What are the green tips on this website?"),
         t("What does the Desert Horizon do?"),
-        t("How can I save energy at home?")
+        t("How do I create an account?")
     ];
+    var MAX_SUGGESTIONS = 3;
+    var asked = [];   // questions already asked, so they are not suggested again
     var ALLOWED_PAGES = ["index.html", "initiatives.html", "survey.html", "signup.html", "signin.html", "feedback.html", "about.html"];
 
     var launcher = document.createElement("button");
@@ -36,7 +38,7 @@
         '</div>' +
         '<p class="chat-scope">' + t("I answer questions about Green KSA pages: green tips, the Green Horizons, Vision 2030, the survey, ratings and the team. I link to the page each answer comes from.") + '</p>' +
         '<div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-relevant="additions"></div>' +
-        '<div class="chat-examples" id="chatExamples"><p>' + t("Try asking:") + '</p></div>' +
+        '<div class="chat-examples" id="chatExamples"><p id="chatSuggestTitle">' + t("Try asking:") + '</p><div class="chat-chips" id="chatChips"></div></div>' +
         '<form class="chat-form" id="chatForm" novalidate>' +
         '  <label class="visually-hidden" for="chatInput">' + t("Your question about Green KSA") + '</label>' +
         '  <input class="field" id="chatInput" type="text" maxlength="' + MAX_LENGTH + '" autocomplete="off" placeholder="' + t("Ask about this website...") + '">' +
@@ -55,14 +57,32 @@
     var examples = panel.querySelector("#chatExamples");
     var busy = false;
 
-    EXAMPLES.forEach(function (q) {
-        var chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "chip chip-light";
-        chip.textContent = q;
-        chip.addEventListener("click", function () { ask(q); });
-        examples.appendChild(chip);
-    });
+    var chips = panel.querySelector("#chatChips");
+    var suggestTitle = panel.querySelector("#chatSuggestTitle");
+
+    function sameQuestion(a, b) { return a.trim().toLowerCase() === b.trim().toLowerCase(); }
+
+    /* The list of suggested questions stays under the chat and changes after every reply. */
+    function showSuggestions(list, title) {
+        var fresh = (list || []).filter(function (q) {
+            return typeof q === "string" && q && !asked.some(function (a) { return sameQuestion(a, q); });
+        }).slice(0, MAX_SUGGESTIONS);
+        if (!fresh.length) fresh = EXAMPLES.filter(function (q) {
+            return !asked.some(function (a) { return sameQuestion(a, q); });
+        });
+        if (!fresh.length) return;   // keep the current list
+        chips.textContent = "";
+        suggestTitle.textContent = title;
+        fresh.forEach(function (q) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip chip-light";
+            chip.textContent = q;          // plain text only
+            chip.addEventListener("click", function () { ask(q); });
+            chips.appendChild(chip);
+        });
+    }
+    showSuggestions(EXAMPLES, t("Try asking:"));
 
     function addMessage(kind, text) {
         var msg = document.createElement("div");
@@ -121,7 +141,8 @@
             addMessage("error", t("Please keep your question under {n} characters.", { n: MAX_LENGTH }));
             return;
         }
-        examples.hidden = true;
+        asked.push(question);
+        panel.querySelector(".chat-scope").hidden = true;   // more room for the conversation
         addMessage("user", question);
         input.value = "";
         count.textContent = "0 / " + MAX_LENGTH;
@@ -146,6 +167,7 @@
             var data = result.data;
             var msg = addMessage(data.type === "answer" ? "bot" : "bot msg-refuse", data.answer);
             addSources(msg, data.sources);
+            showSuggestions(data.suggestions, t("You can also ask:"));
         } catch (error) {
             typing.remove();
             addMessage("error", t("Ask Green KSA is unavailable right now. The rest of the website still works - please try again later."));
