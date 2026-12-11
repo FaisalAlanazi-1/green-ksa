@@ -11,10 +11,10 @@ Green KSA is a student website for the IS337 Application Development course at I
 | Area | What it does |
 | --- | --- |
 | Home and Initiatives | Landing page with Vision 2030 content, six green-living tips and the Marine, Desert, Mountain and Urban Horizons (with video). |
-| Sign Up | All Assignment 1 & 2 fields and rules: live password checklist (8+ characters, a number, an uppercase letter), matching passwords and a server-generated CAPTCHA. The `register` Edge Function checks every rule and the CAPTCHA again before the account is created. |
-| Sign In | Username + password. Unregistered usernames are asked to register first. Registered users see a welcome message and go to the survey. |
-| Survey | Signed-in users only. At least one topic or practice, required questions 3 and 4, and required written feedback. Answers are saved in Supabase. |
-| Ratings & Feedback | 1-5 star rating and comment (signed-in users). Everyone can read all reviews with the average. Comments are rendered as plain text, and only the username is shown. |
+| Sign Up | All Assignment 1 & 2 fields and rules plus an email address: live password checklist (8+ characters, a number, an uppercase letter), matching passwords and a server-generated CAPTCHA. The `register` Edge Function checks every rule and the CAPTCHA again before the account is created. After success the user is taken straight to Sign In with the username filled in. |
+| Sign In | Username **or email** + password, checked by the `login` Edge Function. Unregistered users are asked to register first. Registered users see a welcome screen and the survey opens automatically. |
+| Survey | Signed-in users only. At least one topic or practice, required questions 3 and 4, and required written feedback. Answers are saved in Supabase, then the form is replaced by a thank-you screen with next steps. |
+| Ratings & Feedback | 1-5 star rating and comment (signed-in users). After posting, a thank-you screen links to the new review. Everyone can read all reviews with the average. Comments are rendered as plain text, and only the username is shown. |
 | About Us | JavaScript slideshow (arrows, dots, keyboard) with a short profile of each developer. |
 | Ask Green KSA | Chat panel on every page. It answers from a curated knowledge base built from the site's pages, links to the source section, and refuses anything else with a fixed reply. |
 
@@ -37,7 +37,7 @@ database/
   green_ksa_database.sql  The complete database script (both migrations in one file)
 supabase/
   migrations/             SQL: tables, constraints, RLS policies, functions, triggers
-  functions/              Edge Functions: captcha, register, ask-green-ksa
+  functions/              Edge Functions: captcha, register, login, ask-green-ksa
   functions/.env.example  Optional secrets for the chatbot and CORS
 docs/screenshots/         Screenshots used in this README
 ```
@@ -82,6 +82,7 @@ The repository is already configured for the project's own Supabase backend. To 
    ```powershell
    supabase functions deploy captcha --no-verify-jwt
    supabase functions deploy register --no-verify-jwt
+   supabase functions deploy login --no-verify-jwt
    supabase functions deploy ask-green-ksa --no-verify-jwt
    ```
 4. Optional secrets:
@@ -93,7 +94,7 @@ The repository is already configured for the project's own Supabase backend. To 
 5. Copy `site/js/config.example.js` to `site/js/config.js` and enter your Project URL and **publishable (anon) key**. Never put the service-role key in the frontend.
 6. Recommended: in Authentication > Settings, turn on leaked-password protection.
 
-No e-mail templates or redirect URLs are needed. Usernames are mapped to internal addresses (`username@users.green-ksa.example.com`), and accounts are created already confirmed by the `register` function.
+No e-mail templates or redirect URLs are needed: e-mail addresses are not verified, so the `register` function creates accounts that are already confirmed. Users can sign in with their username or their e-mail; the `login` function looks up the account on the server, so e-mail addresses are never sent to other visitors.
 
 ## Database
 
@@ -105,7 +106,7 @@ No e-mail templates or redirect URLs are needed. Usernames are mapped to interna
 | `captcha_challenges` | Hashed CAPTCHA answers with expiry | Service role only |
 | `registration_tickets` | One-time tickets that allow the `register` function to create a user | Service role only |
 
-A trigger on `auth.users` rejects any sign-up without a ticket, so the CAPTCHA cannot be skipped by calling the Auth API directly. `username_exists()` is public on purpose: it returns only true or false, so the Sign-in page can ask unregistered visitors to register first.
+A trigger on `auth.users` rejects any sign-up without a ticket, so the CAPTCHA cannot be skipped by calling the Auth API directly. `user_id_for_email()` can only be called by the server (service role), so e-mail addresses are never exposed through the public API.
 
 ## Ask Green KSA: scope and safety
 
@@ -123,8 +124,8 @@ A trigger on `auth.users` rejects any sign-up without a ticket, so the CAPTCHA c
 1. Open the [live site](https://green-ksa.vercel.app) and click **Explore Green Initiatives**.
 2. Click **Ask Green KSA** and try *"Which initiatives on this website are about water conservation?"*, then an off-topic question.
 3. Go to **Sign Up**, submit the empty form to see the validation, then register with a strong password and the CAPTCHA.
-4. **Sign In** with the new username: the welcome message appears and the survey opens.
-5. Submit the survey, then add a rating on **Ratings** and see it in the public list.
+4. You land on **Sign In** with your username filled in. Sign in with the username or the email: a welcome screen appears and the survey opens.
+5. Submit the survey (a thank-you screen replaces the form), then add a rating on **Ratings** and see it in the public list.
 6. Open **About Us** and move through the slideshow.
 
 | Survey (signed in) | Public ratings | About Us slideshow |

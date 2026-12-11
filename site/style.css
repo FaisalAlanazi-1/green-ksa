@@ -858,3 +858,32 @@ fieldset.choice-group legend { padding: 0 6px; }
     .chat-launcher { padding: 0 16px; }
     .chat-panel { right: 8px; left: 8px; bottom: 78px; width: auto; height: calc(100vh - 100px); }
 }
+
+/* ---------- Success screen shown after a form is completed ---------- */
+.success-screen {
+    text-align: center;
+    padding: clamp(28px, 5vw, 44px) clamp(18px, 4vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--success-bg);
+    border: 1px solid #b9d8b4;
+    animation: popIn 0.45s var(--ease);
+}
+.success-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--green-700);
+    color: var(--white);
+    font-size: 2.2rem;
+    box-shadow: 0 0 0 8px rgba(31, 107, 58, 0.15);
+}
+.success-screen h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 8px; }
+.success-screen h2:focus { outline: none; }
+.success-screen p { color: var(--ink); max-width: 46ch; margin: 0 auto 10px; }
+.success-screen .success-note { color: var(--muted); font-size: 0.92rem; }
+.success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.feedback-item.is-new { border-color: var(--green-700); box-shadow: 0 0 0 3px rgba(31, 107, 58, 0.18); }
+@keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }

@@ -18,6 +18,7 @@ var newCaptchaBtn = document.getElementById("newCaptchaBtn");
 var captchaId = "";        // id of the challenge issued by the server
 var triedToSubmit = false;
 var isSending = false;
+var redirecting = false;   // true once the account is created and Sign In is opening
 
 /* ---------- CAPTCHA (created and checked on the server) ---------- */
 async function loadCaptcha() {
@@ -132,6 +133,17 @@ function validateInterests() {
     return true;
 }
 
+function validateEmail() {
+    var value = document.getElementById("email").value.trim();
+    if (value === "") { showError("email", "Please enter your email address."); return false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        showError("email", "Please enter a valid email address, for example name@example.com.");
+        return false;
+    }
+    clearError("email");
+    return true;
+}
+
 function validateUsername() {
     if (!validateText("username", "username")) return false;
     var value = document.getElementById("username").value.trim();
@@ -147,7 +159,7 @@ function validateSignupForm() {
     var results = [
         validateName(), validateDob(), validateGender(), validateLevel(),
         validateText("college", "college"), validateText("city", "home city"),
-        validateInterests(), validateUsername(), validatePassword(),
+        validateInterests(), validateEmail(), validateUsername(), validatePassword(),
         validateConfirmPassword(), validateCaptcha()
     ];
     return results.filter(function (ok) { return !ok; }).length;
@@ -165,6 +177,7 @@ var liveChecks = {
     dob: validateDob,
     college: function () { return validateText("college", "college"); },
     city: function () { return validateText("city", "home city"); },
+    email: validateEmail,
     username: validateUsername,
     captchaInput: function () { if (captchaInput.value.trim() !== "") clearError("captchaInput"); }
 };
@@ -217,6 +230,7 @@ signupForm.addEventListener("submit", async function (event) { // SUBMIT: valida
         college: document.getElementById("college").value.trim(),
         city: document.getElementById("city").value.trim(),
         interests: interests,
+        email: document.getElementById("email").value.trim().toLowerCase(),
         username: document.getElementById("username").value.trim().toLowerCase(),
         password: passwordInput.value,
         confirmPassword: confirmInput.value,
@@ -227,19 +241,12 @@ signupForm.addEventListener("submit", async function (event) { // SUBMIT: valida
     try {
         var result = await GK.callFunction("register", payload);
         if (result.ok && result.data.ok) {
-            var box = document.getElementById("signupMessage");
-            box.className = "form-message success";
-            box.textContent = "Thank you, " + payload.fullName + "! Your account \"" + result.data.username + "\" was created successfully. ";
-            var link = document.createElement("a");
-            link.href = "signin.html";
-            link.textContent = "Sign in now";
-            box.appendChild(link);
-
-            signupForm.reset();
-            triedToSubmit = false;
-            ["name", "dob", "gender", "level", "college", "city", "interests", "username", "password", "confirmPassword", "captchaInput"].forEach(resetFieldState);
-            ["rule-length", "rule-number", "rule-upper"].forEach(function (id) { setRule(id, false); });
-            loadCaptcha();
+            // Success: go straight to the next step (Sign In) with the username filled in.
+            redirecting = true;
+            GK.setBusy(signupBtn, false);
+            GK.setBusy(signupBtn, true, "Account created - opening Sign In...");
+            window.location.href = "signin.html?registered=" + encodeURIComponent(result.data.username);
+            return;
         } else {
             var fields = result.data.fields || {};
             Object.keys(fields).forEach(function (fieldId) { showError(fieldId, fields[fieldId]); });
@@ -251,8 +258,10 @@ signupForm.addEventListener("submit", async function (event) { // SUBMIT: valida
     } catch (error) {
         showFormMessage("signupMessage", "error", "We could not reach the server. Check your connection and try again.");
     } finally {
-        isSending = false;
-        GK.setBusy(signupBtn, false);
+        if (!redirecting) {
+            isSending = false;
+            GK.setBusy(signupBtn, false);
+        }
     }
 });
 

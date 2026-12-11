@@ -54,6 +54,7 @@ async function loadFeedback() {
     rows.forEach(function (row) {
         var item = document.createElement("li");
         item.className = "feedback-item";
+        item.tabIndex = -1;
         var meta = document.createElement("div");
         meta.className = "feedback-meta";
         var author = document.createElement("span");
@@ -141,13 +142,32 @@ feedbackForm.addEventListener("submit", async function (event) {
     try {
         var result = await GK.sb.from("feedback").insert({ rating: Number(getRadioValue("rating")), comment: commentInput.value.trim() });
         if (result.error) throw result.error;
-        showFormMessage("feedbackMessage", "success", "Thank you! Your rating has been posted.");
+        var stars = Number(getRadioValue("rating"));
         feedbackForm.reset();
         triedToSubmit = false;
         resetFieldState("comment");
+        hideFormMessage("feedbackMessage");
         ratingCaption.textContent = "No rating selected.";
         commentCount.textContent = "0 / 500 characters";
         await loadFeedback();
+        var mine = document.querySelector(".feedback-item");   // newest first = the new review
+        if (mine) mine.classList.add("is-new");
+
+        // Success: replace the form with a thank-you screen and clear next steps.
+        showSuccessScreen(feedbackForm, {
+            title: "Thanks for your rating!",
+            message: "Your " + stars + "-star rating and comment are now visible to everyone on this page.",
+            actions: [
+                { label: "See your review", onClick: function () {
+                    if (mine) { mine.scrollIntoView({ block: "center", behavior: "smooth" }); mine.focus(); }
+                } },
+                { label: "Post another rating", onClick: function (screen) {
+                    screen.remove();
+                    feedbackForm.hidden = false;
+                    document.getElementById("star5").focus();
+                } }
+            ]
+        });
     } catch (error) {
         showFormMessage("feedbackMessage", "error", "We could not post your rating. Please sign in again and retry.");
     } finally {

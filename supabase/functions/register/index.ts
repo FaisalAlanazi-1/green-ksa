@@ -25,7 +25,6 @@ function cors(req: Request): Record<string, string> {
 const LEVELS = ["Freshman", "Sophomore", "Junior", "Senior"];
 const GENDERS = ["Male", "Female"];
 const INTERESTS = ["Recycling", "Renewable Energy", "Wildlife", "Water Conservation"];
-export const EMAIL_DOMAIN = "users.green-ksa.example.com"; // usernames are turned into internal login emails
 
 function reply(req: Request, status: number, body: Record<string, unknown>) {
   return new Response(JSON.stringify(body), { status, headers: { ...cors(req), "Content-Type": "application/json" } });
@@ -56,6 +55,7 @@ Deno.serve(async (req) => {
   const college = str(body.college);
   const city = str(body.city);
   const username = str(body.username).toLowerCase();
+  const email = str(body.email).toLowerCase();
   const password = typeof body.password === "string" ? body.password : "";
   const confirmPassword = typeof body.confirmPassword === "string" ? body.confirmPassword : "";
   const interests = Array.isArray(body.interests) ? body.interests.filter((i) => typeof i === "string") as string[] : [];
@@ -72,6 +72,7 @@ Deno.serve(async (req) => {
   if (college.length < 2 || college.length > 120) errors.college = "Please enter your college.";
   if (city.length < 2 || city.length > 60) errors.city = "Please enter your home city.";
   if (interests.length < 1 || interests.some((i) => !INTERESTS.includes(i))) errors.interests = "Choose at least one environmental interest.";
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) errors.email = "Please enter a valid email address, for example name@example.com.";
   if (!/^[a-z0-9_.]{3,20}$/.test(username)) errors.username = "Username: 3-20 letters, numbers, dots or underscores.";
   if (password.length < 8 || password.length > 72) errors.password = "Password must be 8-72 characters.";
   else if (!/[0-9]/.test(password)) errors.password = "Password must contain at least one number.";
@@ -110,7 +111,7 @@ Deno.serve(async (req) => {
 
   // ---- 4. Create the Auth user, then the profile ----
   // A one-time ticket tells the database trigger this sign-up passed our checks.
-  const email = `${username}@${EMAIL_DOMAIN}`;
+  // The email is not verified (email_confirm: true), as agreed for this project.
   await admin.from("registration_tickets").upsert({ email, created_at: new Date().toISOString() });
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,
@@ -121,11 +122,12 @@ Deno.serve(async (req) => {
   });
   if (createError || !created?.user) {
     await admin.from("registration_tickets").delete().eq("email", email);
+    // The username was checked above, so "already registered" here means the email is in use.
     const taken = (createError?.message || "").toLowerCase().includes("already");
     return reply(req, taken ? 409 : 500, {
       ok: false,
-      error: taken ? "This username is already taken." : "We could not create your account. Please try again.",
-      fields: taken ? { username: "This username is already taken." } : {},
+      error: taken ? "An account with this email already exists." : "We could not create your account. Please try again.",
+      fields: taken ? { email: "This email is already registered. Sign in instead, or use another email." } : {},
       newCaptcha: true,
     });
   }

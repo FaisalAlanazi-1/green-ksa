@@ -15,14 +15,6 @@ window.GK = (function () {
         sb = window.supabase.createClient(config.supabaseUrl, config.supabaseKey);
     }
 
-    /* Usernames are turned into an internal login e-mail for Supabase Auth.
-       Visitors never see or type an e-mail address. */
-    var EMAIL_DOMAIN = "users.green-ksa.example.com";
-
-    function usernameToEmail(username) {
-        return username.trim().toLowerCase() + "@" + EMAIL_DOMAIN;
-    }
-
     function functionUrl(name) {
         return config.supabaseUrl + "/functions/v1/" + name;
     }
@@ -135,7 +127,6 @@ window.GK = (function () {
     return {
         sb: sb,
         ready: ready,
-        usernameToEmail: usernameToEmail,
         callFunction: callFunction,
         getCurrentUser: getCurrentUser,
         updateNav: updateNav,

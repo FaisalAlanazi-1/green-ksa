@@ -137,9 +137,9 @@ export const KNOWLEDGE_BASE: Passage[] = [
     id: "account",
     title: "Sign Up and Sign In",
     url: "signup.html",
-    text: "Visitors create an account on the Sign Up page with their name, date of birth, gender, academic level, college, home city, environmental interests, a username, a password with at least 8 characters, one number and one uppercase letter, and a CAPTCHA. They then sign in with their username and password on the Sign In page.",
-    summary: "Create an account on the Sign Up page (password of at least 8 characters with a number and an uppercase letter, plus a CAPTCHA), then sign in with your username and password on the Sign In page.",
-    keywords: ["sign", "signup", "register", "registration", "account", "create", "login", "log", "signin", "username", "password", "captcha", "join"],
+    text: "Visitors create an account on the Sign Up page with their name, date of birth, gender, academic level, college, home city, environmental interests, an email address, a username, a password with at least 8 characters, one number and one uppercase letter, and a CAPTCHA. After registering they go to the Sign In page, where they sign in with their username or email and their password.",
+    summary: "Create an account on the Sign Up page with your details, an email, a username, a password (at least 8 characters with a number and an uppercase letter) and the CAPTCHA. Then sign in with your username or email and your password.",
+    keywords: ["sign", "signup", "register", "registration", "account", "create", "login", "log", "signin", "username", "email", "mail", "password", "captcha", "join"],
   },
   {
     id: "ratings",

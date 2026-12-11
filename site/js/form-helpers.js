@@ -78,3 +78,61 @@ function focusFirstError(form) {
         firstInvalid.focus();
     }
 }
+
+/* Replace a finished form with a clear success screen.
+   options: { title, message, actions: [{ label, href } or { label, onClick }], note, hide: [elements] }
+   The form is hidden (not deleted) so it can be shown again, e.g. "Post another rating". */
+function showSuccessScreen(form, options) {
+    var screen = document.createElement("section");
+    screen.className = "success-screen";
+    screen.setAttribute("role", "status");
+    screen.setAttribute("aria-live", "polite");
+
+    var icon = document.createElement("div");
+    icon.className = "success-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "\u2714";
+
+    var title = document.createElement("h2");
+    title.tabIndex = -1;
+    title.textContent = options.title;
+
+    var message = document.createElement("p");
+    message.textContent = options.message;
+
+    screen.appendChild(icon);
+    screen.appendChild(title);
+    screen.appendChild(message);
+
+    if (options.note) {
+        var note = document.createElement("p");
+        note.className = "success-note";
+        note.textContent = options.note;
+        screen.appendChild(note);
+    }
+
+    var actions = document.createElement("div");
+    actions.className = "success-actions";
+    (options.actions || []).forEach(function (action, index) {
+        var el;
+        if (action.href) {
+            el = document.createElement("a");
+            el.href = action.href;
+        } else {
+            el = document.createElement("button");
+            el.type = "button";
+            el.addEventListener("click", function () { action.onClick(screen); });
+        }
+        el.className = "btn " + (index === 0 ? "btn-primary" : "btn-outline");
+        el.textContent = action.label;
+        actions.appendChild(el);
+    });
+    screen.appendChild(actions);
+
+    form.hidden = true;
+    Array.prototype.forEach.call(options.hide || [], function (el) { if (el) el.hidden = true; });
+    form.parentNode.insertBefore(screen, form.nextSibling);
+    screen.scrollIntoView({ block: "center", behavior: "smooth" });
+    title.focus({ preventScroll: true });
+    return screen;
+}

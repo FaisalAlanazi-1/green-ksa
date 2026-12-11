@@ -1,20 +1,40 @@
 /* =========================================================
    Green KSA - Sign-in form
    1. Required fields (Assignment 2): click + submit events.
-   2. Checks the username is registered; if not, asks to register first.
-   3. Signs in with Supabase Auth, welcomes the user and opens the survey.
+   2. The "login" Edge Function finds the account by username or email.
+      If there is no account, the user is asked to register first.
+   3. On success the session is saved, a welcome screen is shown and the
+      survey page opens automatically.
    ========================================================= */
 
 var signinForm = document.getElementById("signinForm");
 var signinBtn = document.getElementById("signinBtn");
-var usernameInput = document.getElementById("username");
+var usernameInput = document.getElementById("username");   // username or email
 var passwordInput = document.getElementById("password");
 var triedToSubmit = false;
 var isSending = false;
+var redirecting = false;
+
+/* Coming from Sign Up? Show "Account created" and fill in the username. */
+(function showRegisteredNotice() {
+    var params = new URLSearchParams(window.location.search);
+    var registered = params.get("registered");
+    if (!registered) return;
+    document.getElementById("registeredName").textContent = "\"" + registered + "\"";
+    var notice = document.getElementById("registeredNotice");
+    notice.hidden = false;
+    usernameInput.value = registered;
+    passwordInput.focus();
+})();
 
 function validateUsername() {
-    if (usernameInput.value.trim() === "") {
-        showError("username", "Username is required. Please enter your username.");
+    var value = usernameInput.value.trim();
+    if (value === "") {
+        showError("username", "Username or email is required. Please enter one of them.");
+        return false;
+    }
+    if (value.indexOf("@") !== -1 && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        showError("username", "This email address is not complete, for example name@example.com.");
         return false;
     }
     clearError("username");
@@ -55,12 +75,12 @@ signinForm.addEventListener("submit", async function (event) { // SUBMIT: check,
     var usernameOk = validateUsername();
     var passwordOk = validatePassword();
     if (!usernameOk && !passwordOk) {
-        showFormMessage("signinMessage", "error", "Please enter your username and password.");
+        showFormMessage("signinMessage", "error", "Please enter your username (or email) and your password.");
         focusFirstError(signinForm);
         return;
     }
     if (!usernameOk || !passwordOk) {
-        showFormMessage("signinMessage", "error", "Please enter your " + (usernameOk ? "password" : "username") + ".");
+        showFormMessage("signinMessage", "error", usernameOk ? "Please enter your password." : "Please enter your username or email.");
         focusFirstError(signinForm);
         return;
     }
@@ -69,39 +89,56 @@ signinForm.addEventListener("submit", async function (event) { // SUBMIT: check,
         return;
     }
 
-    var username = usernameInput.value.trim().toLowerCase();
     isSending = true;
     GK.setBusy(signinBtn, true, "Signing in...");
 
     try {
-        // Is this a registered user?
-        var check = await GK.sb.rpc("username_exists", { p_username: username });
-        if (check.error) throw check.error;
-        if (!check.data) {
-            showError("username", "No account uses this username.");
-            showMessageWithLink("error", "\"" + username + "\" is not registered. Please register first, then sign in again.", "Register now", "signup.html");
+        var result = await GK.callFunction("login", {
+            identifier: usernameInput.value.trim().toLowerCase(),
+            password: passwordInput.value
+        });
+
+        if (result.data && result.data.notRegistered) {
+            showError("username", "No account uses this username or email.");
+            showMessageWithLink("error", "You are not registered yet. Please register first, then sign in again.", "Register now", "signup.html");
             return;
         }
-
-        var result = await GK.sb.auth.signInWithPassword({ email: GK.usernameToEmail(username), password: passwordInput.value });
-        if (result.error) {
+        if (result.data && result.data.wrongPassword) {
             showError("password", "The password is not correct.");
-            showFormMessage("signinMessage", "error", "The username and password do not match. Please try again.");
+            showFormMessage("signinMessage", "error", "The password does not match this account. Please try again.");
             passwordInput.focus();
             return;
         }
+        if (!result.ok || !result.data.ok) {
+            showFormMessage("signinMessage", "error", (result.data && result.data.error) || "We could not sign you in. Please try again.");
+            return;
+        }
 
-        showMessageWithLink("success", "Welcome back, " + username + "! You have signed in successfully. Opening the survey...", "Go to the survey", "survey.html");
-        passwordInput.value = "";
-        resetFieldState("password");
-        triedToSubmit = false;
+        // Save the session in the browser (Supabase Auth keeps it signed in).
+        var saved = await GK.sb.auth.setSession({
+            access_token: result.data.access_token,
+            refresh_token: result.data.refresh_token
+        });
+        if (saved.error) throw saved.error;
+
+        redirecting = true;
+        var username = result.data.username;
         await GK.updateNav();
-        setTimeout(function () { window.location.href = "survey.html?welcome=1"; }, 1500);
+        document.getElementById("registeredNotice").hidden = true;
+        showSuccessScreen(signinForm, {
+            title: "Welcome back, " + username + "!",
+            message: "You have signed in successfully. Opening the Environmental Awareness Survey...",
+            actions: [{ label: "Go to the survey now", href: "survey.html?welcome=1" }],
+            hide: document.querySelectorAll(".form-container > h2, .form-container > .required-note, .form-footer-link")
+        });
+        setTimeout(function () { window.location.href = "survey.html?welcome=1"; }, 1600);
     } catch (error) {
         showFormMessage("signinMessage", "error", "We could not reach the server. Check your connection and try again.");
     } finally {
-        isSending = false;
-        GK.setBusy(signinBtn, false);
+        if (!redirecting) {
+            isSending = false;
+            GK.setBusy(signinBtn, false);
+        }
     }
 });
 

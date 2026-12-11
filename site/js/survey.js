@@ -16,6 +16,7 @@ var FEEDBACK_REQUIRED = true;   // question 5 is designated as required
 var FEEDBACK_MIN_LENGTH = 10;
 var triedToSubmit = false;
 var isSending = false;
+var submitted = false;   // the survey is replaced by the thank-you screen after saving
 
 /* ---------- Sign-in check: show the survey or ask to sign in ---------- */
 (async function showSurveyOrGate() {
@@ -130,19 +131,27 @@ surveyForm.addEventListener("submit", async function (event) { // SUBMIT: valida
         var result = await GK.sb.from("survey_responses").insert(answers);
         if (result.error) throw result.error;
 
+        // Success: replace the survey with a clear thank-you screen and next steps.
         var total = answers.topics.length + answers.practices.length;
-        showFormMessage("surveyMessage", "success",
-            "Thank you for taking part in the Environmental Awareness Survey, " + current.username + "! We saved your " + total +
-            (total === 1 ? " selection" : " selections") + " and your feedback. Together we can build a greener Saudi Arabia.");
-        surveyForm.reset();
-        triedToSubmit = false;
-        ["selection", "recycle", "awareness", "feedback"].forEach(resetFieldState);
-        updateSelectionCount();
-        feedbackCount.textContent = "0 / 500 characters";
+        document.getElementById("surveyWelcome").hidden = true;
+        submitted = true;
+        showSuccessScreen(document.getElementById("surveyArea"), {
+            title: "Thank you, " + current.username + "!",
+            message: "Your survey has been submitted and saved: " + total + (total === 1 ? " selection" : " selections") +
+                " and your feedback. Together we can build a greener Saudi Arabia.",
+            note: "What would you like to do next?",
+            actions: [
+                { label: "Rate Green KSA", href: "feedback.html" },
+                { label: "Explore Green Initiatives", href: "initiatives.html" },
+                { label: "Back to Home", href: "index.html" }
+            ]
+        });
     } catch (error) {
         showFormMessage("surveyMessage", "error", "We could not save your answers. Please check your connection and try again.");
     } finally {
-        isSending = false;
-        GK.setBusy(surveyBtn, false);
+        if (!submitted) {
+            isSending = false;
+            GK.setBusy(surveyBtn, false);
+        }
     }
 });
