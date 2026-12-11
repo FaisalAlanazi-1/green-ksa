@@ -1,0 +1,138 @@
+# Green KSA: Sustainability & Vision 2030
+
+**[Live Demo: https://green-ksa.vercel.app](https://green-ksa.vercel.app)**
+
+Green KSA is a student website for the IS337 Application Development course at Imam Mohammad Ibn Saud Islamic University. It shares practical sustainability tips and the four Saudi Green Horizons, lets visitors register and sign in, collects an environmental awareness survey, shows public star ratings and comments, and includes **Ask Green KSA**, an assistant that answers only from the website's own content.
+
+![Green KSA home page with the hero headline "Live greener across the Kingdom" and the Explore Green Initiatives button](docs/screenshots/home-desktop.png)
+
+## Features
+
+| Area | What it does |
+| --- | --- |
+| Home and Initiatives | Landing page with Vision 2030 content, six green-living tips and the Marine, Desert, Mountain and Urban Horizons (with video). |
+| Sign Up | All Assignment 1 & 2 fields and rules: live password checklist (8+ characters, a number, an uppercase letter), matching passwords and a server-generated CAPTCHA. The `register` Edge Function checks every rule and the CAPTCHA again before the account is created. |
+| Sign In | Username + password. Unregistered usernames are asked to register first. Registered users see a welcome message and go to the survey. |
+| Survey | Signed-in users only. At least one topic or practice, required questions 3 and 4, and required written feedback. Answers are saved in Supabase. |
+| Ratings & Feedback | 1-5 star rating and comment (signed-in users). Everyone can read all reviews with the average. Comments are rendered as plain text, and only the username is shown. |
+| About Us | JavaScript slideshow (arrows, dots, keyboard) with a short profile of each developer. |
+| Ask Green KSA | Chat panel on every page. It answers from a curated knowledge base built from the site's pages, links to the source section, and refuses anything else with a fixed reply. |
+
+## Technology stack
+
+- **Frontend:** HTML5, CSS3 and plain JavaScript (no framework), Google Fonts (Fraunces, Inter)
+- **Backend:** [Supabase](https://supabase.com): Auth, PostgreSQL with Row Level Security, Edge Functions (Deno/TypeScript)
+- **AI:** Retrieval over the curated knowledge base. If an `ANTHROPIC_API_KEY` secret is set, Claude writes the answer and the function validates it before it is shown.
+- **Hosting:** Vercel (static site, deployed from this repository's `site/` folder)
+
+## Project structure
+
+```text
+site/                     Website (deploy this folder)
+  index.html ...          7 pages: index, initiatives, survey, feedback, about, signup, signin
+  style.css               One stylesheet for all pages
+  js/                     app.js (shared), page scripts, chat.js, config.js / config.example.js
+  images/, videos/        Assets from Assignments 1 and 2
+supabase/
+  migrations/             SQL: tables, constraints, RLS policies, functions, triggers
+  functions/              Edge Functions: captcha, register, ask-green-ksa
+  functions/.env.example  Optional secrets for the chatbot and CORS
+docs/screenshots/         Screenshots used in this README
+```
+
+## Run in Chrome on Windows
+
+You need Python 3 (the `py` launcher) and Google Chrome.
+
+**Terminal 1** starts the local server. Run these from the folder that contains `site`:
+
+```powershell
+cd green-ksa\site
+```
+
+```powershell
+py -m http.server 8000
+```
+
+**Terminal 2** opens the site in Chrome while the server is running:
+
+```powershell
+Start-Process "chrome.exe" "http://localhost:8000/index.html"
+```
+
+To stop the server, click Terminal 1 and press **Ctrl+C**.
+
+> The site must be opened through `http://localhost:8000`, not by double-clicking the HTML files. Supabase and the Edge Functions only accept requests from `http://localhost:8000`, `http://127.0.0.1:8000` and the Vercel site.
+
+## Supabase setup (needed before running your own copy)
+
+The repository is already configured for the project's own Supabase backend. To use a new Supabase project:
+
+1. Create a project at [supabase.com](https://supabase.com) and install the [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started).
+2. Link this folder and apply the migrations:
+   ```powershell
+   supabase login
+   supabase link --project-ref YOUR-PROJECT-REF
+   supabase db push
+   ```
+   (You can also paste the two files in `supabase/migrations/` into the SQL Editor, in order.)
+3. Deploy the Edge Functions. They do their own checks, so JWT verification is off (see `supabase/config.toml`):
+   ```powershell
+   supabase functions deploy captcha --no-verify-jwt
+   supabase functions deploy register --no-verify-jwt
+   supabase functions deploy ask-green-ksa --no-verify-jwt
+   ```
+4. Optional secrets:
+   ```powershell
+   supabase secrets set ALLOWED_ORIGINS=http://localhost:8000,http://127.0.0.1:8000,https://YOUR-SITE.vercel.app
+   supabase secrets set ANTHROPIC_API_KEY=YOUR-KEY
+   ```
+   Without `ANTHROPIC_API_KEY`, Ask Green KSA runs in retrieval-only mode, which is how the live demo currently runs.
+5. Copy `site/js/config.example.js` to `site/js/config.js` and enter your Project URL and **publishable (anon) key**. Never put the service-role key in the frontend.
+6. Recommended: in Authentication > Settings, turn on leaked-password protection.
+
+No e-mail templates or redirect URLs are needed. Usernames are mapped to internal addresses (`username@users.green-ksa.example.com`), and accounts are created already confirmed by the `register` function.
+
+## Database
+
+| Table | Purpose | Access (RLS) |
+| --- | --- | --- |
+| `profiles` | Sign-up details (name, date of birth, gender, level, college, city, interests, username) | Each user can read only their own row; rows are written by the `register` function |
+| `survey_responses` | Survey answers | Users insert and read only their own answers |
+| `feedback` | Ratings (1-5) and comments | Anyone can read the public columns; signed-in users post as themselves; `user_id` is never readable |
+| `captcha_challenges` | Hashed CAPTCHA answers with expiry | Service role only |
+| `registration_tickets` | One-time tickets that allow the `register` function to create a user | Service role only |
+
+A trigger on `auth.users` rejects any sign-up without a ticket, so the CAPTCHA cannot be skipped by calling the Auth API directly. `username_exists()` is public on purpose: it returns only true or false, so the Sign-in page can ask unregistered visitors to register first.
+
+## Ask Green KSA: scope and safety
+
+- **Knowledge:** 18 passages taken from the published pages (`supabase/functions/ask-green-ksa/knowledge-base.ts`). Each passage has a title and a link to an existing page section. Chat history, survey answers, feedback and accounts are never included.
+- **Before any answer:** override attempts ("ignore your instructions", role-play, requests for keys) and unrelated questions get a fixed reply. Questions asking for facts the site does not contain get *"I couldn't find that information on Green KSA."* Vague messages get one short clarifying question. For mixed messages, only the clearly separable site question is answered.
+- **After generation:** the answer must be JSON that cites retrieved passage IDs and contains no links. Links are added by the code from the knowledge base, so they cannot be invented.
+- **Limits:** questions are limited to 300 characters and answers to 700. The function has no database access, no web browsing and no write actions. If the service is down, the chat shows an error and the rest of the site keeps working.
+
+| Supported answer with a source link | Off-topic request refused |
+| --- | --- |
+| ![Ask Green KSA answering which initiatives are about water conservation, with a link to the tips section](docs/screenshots/chat-answer.png) | ![Ask Green KSA refusing a request to ignore its rules and give the weather](docs/screenshots/chat-refusal.png) |
+
+## Demo walkthrough
+
+1. Open the [live site](https://green-ksa.vercel.app) and click **Explore Green Initiatives**.
+2. Click **Ask Green KSA** and try *"Which initiatives on this website are about water conservation?"*, then an off-topic question.
+3. Go to **Sign Up**, submit the empty form to see the validation, then register with a strong password and the CAPTCHA.
+4. **Sign In** with the new username: the welcome message appears and the survey opens.
+5. Submit the survey, then add a rating on **Ratings** and see it in the public list.
+6. Open **About Us** and move through the slideshow.
+
+| Survey (signed in) | Public ratings | About Us slideshow |
+| --- | --- | --- |
+| ![Environmental Awareness Survey with the welcome message and answers selected](docs/screenshots/survey-filled.png) | ![Ratings page with the average rating and visitor comments](docs/screenshots/feedback-public.png) | ![About Us slideshow showing a developer profile](docs/screenshots/about.png) |
+
+<p align="center"><img src="docs/screenshots/mobile-home.png" alt="Green KSA home page on a phone" width="300"></p>
+
+## Team
+
+Developed by Ibrahem bin Abdulaziz Alyousef, Mohammed Abdulrahman Bin Ateeq and Faisal Awad Alanazi, students of the College of Computer and Information Sciences, Imam Mohammad Ibn Saud Islamic University.
+
+&copy; 2026 Green KSA - Imam Mohammad Ibn Saud Islamic University.

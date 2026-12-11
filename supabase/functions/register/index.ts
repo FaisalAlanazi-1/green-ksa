@@ -6,11 +6,17 @@ import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 
 const DEFAULT_ORIGINS = "http://localhost:8000,http://127.0.0.1:8000,https://green-ksa.vercel.app";
 const ALLOWED_ORIGINS = (Deno.env.get("ALLOWED_ORIGINS") ?? DEFAULT_ORIGINS).split(",").map((o) => o.trim());
+// Also allow the project's Vercel production and preview domains.
+const ORIGIN_PATTERN = new RegExp(Deno.env.get("ALLOWED_ORIGIN_PATTERN") ?? "^https://green-ksa(-[a-z0-9-]+)?\\.vercel\\.app$|^https://green-[a-z0-9]+-faisal3-4cb3\\.vercel\\.app$");
+
+function isAllowedOrigin(origin: string): boolean {
+  return ALLOWED_ORIGINS.includes(origin) || ORIGIN_PATTERN.test(origin);
+}
 
 function cors(req: Request): Record<string, string> {
   const origin = req.headers.get("Origin") ?? "";
   return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+    "Access-Control-Allow-Origin": isAllowedOrigin(origin) ? origin : ALLOWED_ORIGINS[0],
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
