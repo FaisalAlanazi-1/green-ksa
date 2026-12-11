@@ -72,13 +72,13 @@ window.GK = (function () {
         toggle.addEventListener("click", function () {
             var open = nav.classList.toggle("open");
             toggle.setAttribute("aria-expanded", open ? "true" : "false");
-            toggle.textContent = open ? "Close" : "Menu";
+            toggle.textContent = open ? t("Close") : t("Menu");
         });
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape" && nav.classList.contains("open")) {
                 nav.classList.remove("open");
                 toggle.setAttribute("aria-expanded", "false");
-                toggle.textContent = "Menu";
+                toggle.textContent = t("Menu");
                 toggle.focus();
             }
         });
@@ -109,7 +109,7 @@ window.GK = (function () {
         if (busy) {
             button.dataset.label = button.textContent;
             button.disabled = true;
-            button.innerHTML = '<span class="spinner" aria-hidden="true"></span> ' + busyText;
+            button.innerHTML = '<span class="spinner" aria-hidden="true"></span> ' + t(busyText);
         } else {
             button.disabled = false;
             button.textContent = button.dataset.label || button.textContent;

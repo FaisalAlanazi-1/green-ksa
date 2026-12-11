@@ -11,6 +11,6 @@
         var sum = rows.reduce(function (total, r) { return total + r.rating; }, 0);
         avgEl.textContent = (sum / rows.length).toFixed(1) + " ★";
     } else {
-        avgEl.textContent = "New";
+        avgEl.textContent = t("New");
     }
 })();

@@ -1,5 +1,6 @@
 // Ask Green KSA - curated knowledge base.
-// Every entry is taken from the published Green KSA pages. It is the ONLY
+// Every entry is taken from the published Green KSA pages (English and the
+// Arabic version of the same text). It is the ONLY
 // source the chatbot may use. No chat history, user messages, survey answers,
 // feedback or account data is ever added here.
 
@@ -10,6 +11,10 @@ export interface Passage {
   text: string;       // short passage from the page
   summary: string;    // one-line answer used in retrieval-only mode
   keywords: string[]; // extra words that help retrieval
+  title_ar: string;   // the same passage in Arabic (shown on the Arabic site)
+  text_ar: string;
+  summary_ar: string;
+  keywords_ar: string[];
 }
 
 export const KNOWLEDGE_BASE: Passage[] = [
@@ -20,6 +25,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Sustainability means meeting our needs today without harming the needs of future generations. In Saudi Arabia, people, schools, and companies are working together to use resources wisely and keep the environment clean.",
     summary: "Sustainability means meeting our needs today without harming future generations; in Saudi Arabia people, schools and companies work together to use resources wisely and keep the environment clean.",
     keywords: ["sustainability", "sustainable", "meaning", "definition", "future", "generations", "resources", "environment", "clean", "green", "ksa"],
+    title_ar: "الاستدامة في المملكة العربية السعودية",
+    text_ar: "الاستدامة تعني تلبية احتياجاتنا اليوم دون الإضرار باحتياجات الأجيال القادمة. وفي المملكة العربية السعودية يعمل الأفراد والمدارس والشركات معًا لاستخدام الموارد بحكمة والمحافظة على نظافة البيئة.",
+    summary_ar: "الاستدامة تعني تلبية احتياجاتنا اليوم دون الإضرار بالأجيال القادمة، وفي المملكة يعمل الأفراد والمدارس والشركات معًا لاستخدام الموارد بحكمة والمحافظة على نظافة البيئة.",
+    keywords_ar: ["استدامة", "مستدام", "مستدامة", "معنى", "تعريف", "مفهوم", "اجيال", "موارد", "بيئة", "نظافة", "اخضر"],
   },
   {
     id: "home-natural-resources",
@@ -28,6 +37,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Water, land, plants, and animals are very valuable, especially in a desert country. When we protect them, we keep the air clean, save water for the future, and help wildlife survive. Small daily actions, like saving water and recycling, can make a big difference when everyone takes part.",
     summary: "Water, land, plants and animals are very valuable in a desert country; protecting them keeps the air clean, saves water for the future and helps wildlife survive. Small daily actions like saving water and recycling make a big difference.",
     keywords: ["protect", "natural", "resources", "why", "water", "land", "plants", "animals", "air", "wildlife", "daily", "actions", "important"],
+    title_ar: "لماذا نحمي الموارد الطبيعية؟",
+    text_ar: "الماء والأرض والنباتات والحيوانات ثروة ثمينة، لا سيما في بلد صحراوي. وحين نحميها نحافظ على نقاء الهواء، ونوفّر الماء للمستقبل، ونساعد الحياة الفطرية على البقاء. والأفعال اليومية الصغيرة، مثل ترشيد الماء وإعادة التدوير، تُحدث فرقًا كبيرًا عندما يشارك فيها الجميع.",
+    summary_ar: "الماء والأرض والنباتات والحيوانات ثروة ثمينة في بلد صحراوي، وحمايتها تحافظ على نقاء الهواء وتوفّر الماء للمستقبل وتساعد الحياة الفطرية على البقاء. والأفعال اليومية الصغيرة مثل ترشيد الماء وإعادة التدوير تُحدث فرقًا كبيرًا.",
+    keywords_ar: ["حماية", "نحمي", "طبيعية", "موارد", "ماء", "ارض", "نباتات", "حيوانات", "هواء", "فطرية", "يومية", "اهمية", "لماذا"],
   },
   {
     id: "home-vision-2030",
@@ -36,6 +49,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Saudi Vision 2030 is the national plan for the future of the Kingdom. One of its goals is a healthy and sustainable environment. The Saudi Green Initiative supports this goal. It works on planting trees, protecting land and sea areas, reducing pollution, and using more clean energy.",
     summary: "Saudi Vision 2030 is the national plan for the Kingdom's future, and one goal is a healthy, sustainable environment. The Saudi Green Initiative supports it by planting trees, protecting land and sea areas, reducing pollution and using more clean energy.",
     keywords: ["vision", "2030", "saudi", "green", "initiative", "sgi", "national", "plan", "kingdom", "goal", "goals", "pollution", "clean", "energy", "trees"],
+    title_ar: "رؤية السعودية 2030 ومبادرة السعودية الخضراء",
+    text_ar: "رؤية السعودية 2030 هي الخطة الوطنية لمستقبل المملكة، ومن أهدافها تحقيق بيئة صحية ومستدامة. وتدعم مبادرة السعودية الخضراء هذا الهدف من خلال زراعة الأشجار، وحماية المناطق البرية والبحرية، والحد من التلوث، وزيادة استخدام الطاقة النظيفة.",
+    summary_ar: "رؤية السعودية 2030 هي الخطة الوطنية لمستقبل المملكة، ومن أهدافها بيئة صحية ومستدامة. وتدعمها مبادرة السعودية الخضراء بزراعة الأشجار، وحماية المناطق البرية والبحرية، والحد من التلوث، وزيادة استخدام الطاقة النظيفة.",
+    keywords_ar: ["رؤية", "2030", "مبادرة", "مبادرات", "وطنية", "خطة", "مملكة", "هدف", "اهداف", "تلوث", "نظيفة", "طاقة", "اشجار"],
   },
   {
     id: "tip-save-water",
@@ -44,6 +61,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Turn off the tap while brushing your teeth and fix any leaks quickly.",
     summary: "Save water: turn off the tap while brushing your teeth and fix any leaks quickly.",
     keywords: ["water", "conservation", "conserve", "save", "saving", "tap", "leak", "leaks", "brushing", "teeth"],
+    title_ar: "النصيحة 1: وفّر الماء",
+    text_ar: "أغلق الصنبور أثناء تنظيف أسنانك، وأصلح أي تسرّب بسرعة.",
+    summary_ar: "وفّر الماء: أغلق الصنبور أثناء تنظيف أسنانك، وأصلح أي تسرّب بسرعة.",
+    keywords_ar: ["ماء", "مياه", "ترشيد", "توفير", "وفر", "اوفر", "نوفر", "يوفر", "صنبور", "حنفية", "تسرب", "اسنان"],
   },
   {
     id: "tip-save-energy",
@@ -52,6 +73,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Switch off lights and devices when you leave the room. Set the AC to a moderate temperature.",
     summary: "Save energy: switch off lights and devices when you leave the room and set the AC to a moderate temperature.",
     keywords: ["energy", "electricity", "save", "saving", "lights", "devices", "ac", "air", "conditioning", "temperature", "power"],
+    title_ar: "النصيحة 2: وفّر الطاقة",
+    text_ar: "أطفئ الأنوار والأجهزة عند مغادرة الغرفة، واضبط المكيّف على درجة حرارة معتدلة.",
+    summary_ar: "وفّر الطاقة: أطفئ الأنوار والأجهزة عند مغادرة الغرفة، واضبط المكيّف على درجة حرارة معتدلة.",
+    keywords_ar: ["طاقة", "كهرباء", "توفير", "وفر", "اوفر", "نوفر", "يوفر", "انوار", "اضاءة", "اجهزة", "مكيف", "تكييف", "حرارة", "منزل", "بيت"],
   },
   {
     id: "tip-recycle",
@@ -60,6 +85,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Separate paper, plastic, and cans. Use a reusable bag when shopping.",
     summary: "Recycle: separate paper, plastic and cans, and use a reusable bag when shopping.",
     keywords: ["recycle", "recycling", "waste", "paper", "plastic", "cans", "reusable", "bag", "shopping", "sort", "trash"],
+    title_ar: "النصيحة 3: أعد التدوير",
+    text_ar: "افصل الورق والبلاستيك والعلب، واستخدم حقيبة قابلة لإعادة الاستخدام عند التسوق.",
+    summary_ar: "أعد التدوير: افصل الورق والبلاستيك والعلب، واستخدم حقيبة قابلة لإعادة الاستخدام عند التسوق.",
+    keywords_ar: ["تدوير", "اعادة", "نفايات", "ورق", "بلاستيك", "علب", "حقيبة", "كيس", "تسوق", "فرز", "مخلفات"],
   },
   {
     id: "tip-protect-wildlife",
@@ -68,6 +97,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Do not hunt or feed wild animals, and leave no trash in nature.",
     summary: "Protect wildlife: do not hunt or feed wild animals, and leave no trash in nature.",
     keywords: ["wildlife", "animals", "hunt", "hunting", "feed", "nature", "trash", "protect"],
+    title_ar: "النصيحة 4: احمِ الحياة الفطرية",
+    text_ar: "لا تصطد الحيوانات البرية ولا تطعمها، ولا تترك أي نفايات في الطبيعة.",
+    summary_ar: "احمِ الحياة الفطرية: لا تصطد الحيوانات البرية ولا تطعمها، ولا تترك أي نفايات في الطبيعة.",
+    keywords_ar: ["فطرية", "حياة", "حيوانات", "برية", "صيد", "اطعام", "طبيعة", "نفايات", "حماية"],
   },
   {
     id: "tip-plant-trees",
@@ -76,6 +109,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Plant local trees that need little water, like the Ghaf and Sidr trees.",
     summary: "Plant trees: choose local trees that need little water, like the Ghaf and Sidr trees.",
     keywords: ["plant", "planting", "tree", "trees", "ghaf", "sidr", "local", "native", "water", "conservation", "greening"],
+    title_ar: "النصيحة 5: ازرع الأشجار",
+    text_ar: "ازرع أشجارًا محلية قليلة الاحتياج إلى الماء، مثل الغاف والسدر.",
+    summary_ar: "ازرع الأشجار: اختر أشجارًا محلية قليلة الاحتياج إلى الماء، مثل الغاف والسدر.",
+    keywords_ar: ["زراعة", "ازرع", "شجر", "اشجار", "شجرة", "غاف", "سدر", "محلية", "تشجير", "ماء"],
   },
   {
     id: "tip-renewable-energy",
@@ -84,6 +121,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Learn about solar energy and support clean energy at home and school.",
     summary: "Use renewable energy: learn about solar energy and support clean energy at home and school.",
     keywords: ["renewable", "solar", "clean", "energy", "sun", "home", "school"],
+    title_ar: "النصيحة 6: استخدم الطاقة المتجددة",
+    text_ar: "تعرّف على الطاقة الشمسية، وادعم الطاقة النظيفة في المنزل والمدرسة.",
+    summary_ar: "استخدم الطاقة المتجددة: تعرّف على الطاقة الشمسية، وادعم الطاقة النظيفة في المنزل والمدرسة.",
+    keywords_ar: ["متجددة", "شمسية", "شمس", "نظيفة", "طاقة", "منزل", "مدرسة"],
   },
   {
     id: "horizon-overview",
@@ -92,6 +133,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Saudi Arabia has many different environments. Each one needs care and protection. The website describes four horizons: the Marine Horizon, the Desert Horizon, the Mountain Horizon and the Urban Horizon.",
     summary: "Saudi Arabia has many different environments that each need care and protection. Green KSA describes four Green Horizons: Marine, Desert, Mountain and Urban.",
     keywords: ["horizons", "horizon", "environments", "initiatives", "list", "all", "four", "marine", "desert", "mountain", "urban"],
+    title_ar: "الآفاق الخضراء السعودية",
+    text_ar: "تضم المملكة العربية السعودية بيئات متنوعة، وكل واحدة منها تحتاج إلى رعاية وحماية. ويعرض الموقع أربعة آفاق: الأفق البحري، والأفق الصحراوي، والأفق الجبلي، والأفق الحضري.",
+    summary_ar: "تضم المملكة بيئات متنوعة تحتاج كل منها إلى رعاية وحماية، ويعرض Green KSA أربعة آفاق خضراء: البحري والصحراوي والجبلي والحضري.",
+    keywords_ar: ["افاق", "افق", "بيئات", "مبادرات", "مبادرة", "اربعة", "كل", "بحري", "صحراوي", "جبلي", "حضري"],
   },
   {
     id: "horizon-marine",
@@ -100,6 +145,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "The Red Sea and the Arabian Gulf are home to coral reefs, fish, turtles, and mangrove trees. National initiatives help protect these areas by creating protected zones, planting mangroves, and reducing pollution in the sea.",
     summary: "The Marine Horizon covers the Red Sea and the Arabian Gulf, home to coral reefs, fish, turtles and mangroves. Initiatives create protected zones, plant mangroves and reduce pollution in the sea.",
     keywords: ["marine", "sea", "red", "arabian", "gulf", "coral", "reef", "reefs", "fish", "turtles", "mangrove", "mangroves", "ocean", "coast", "pollution", "water"],
+    title_ar: "الأفق البحري",
+    text_ar: "يحتضن البحر الأحمر والخليج العربي الشعاب المرجانية والأسماك والسلاحف وأشجار المانجروف. وتسهم المبادرات الوطنية في حماية هذه المناطق بإنشاء محميات، وزراعة المانجروف، والحد من التلوث في البحر.",
+    summary_ar: "الأفق البحري يشمل البحر الأحمر والخليج العربي، موطن الشعاب المرجانية والأسماك والسلاحف والمانجروف. وتنشئ المبادرات محميات، وتزرع المانجروف، وتحد من التلوث في البحر.",
+    keywords_ar: ["بحري", "بحر", "احمر", "خليج", "شعاب", "مرجانية", "اسماك", "سلاحف", "مانجروف", "قرم", "سواحل", "تلوث"],
   },
   {
     id: "horizon-desert",
@@ -108,6 +157,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Deserts cover most of Saudi Arabia. They have special plants and animals, like the Arabian oryx. National initiatives fight desertification by planting native trees and bringing back wildlife to nature reserves.",
     summary: "The Desert Horizon: deserts cover most of Saudi Arabia and have special plants and animals like the Arabian oryx. Initiatives fight desertification by planting native trees and bringing wildlife back to nature reserves.",
     keywords: ["desert", "deserts", "sand", "dunes", "oryx", "desertification", "native", "trees", "reserves", "nature", "wildlife", "animals"],
+    title_ar: "الأفق الصحراوي",
+    text_ar: "تغطي الصحاري معظم مساحة المملكة العربية السعودية، وتضم نباتات وحيوانات مميزة مثل المها العربي. وتكافح المبادرات الوطنية التصحر بزراعة الأشجار المحلية وإعادة توطين الحياة الفطرية في المحميات الطبيعية.",
+    summary_ar: "الأفق الصحراوي: تغطي الصحاري معظم المملكة وتضم نباتات وحيوانات مميزة مثل المها العربي، وتكافح المبادرات التصحر بزراعة الأشجار المحلية وإعادة الحياة الفطرية إلى المحميات الطبيعية.",
+    keywords_ar: ["صحراوي", "صحراء", "صحاري", "رمال", "كثبان", "مها", "تصحر", "محميات", "محمية", "فطرية", "حيوانات"],
   },
   {
     id: "horizon-mountain",
@@ -116,6 +169,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "The mountains in the south-west, such as in Asir and Al-Baha, have cooler weather, forests, and rich plant life. Initiatives protect these forests, plant juniper trees, and support eco-friendly tourism.",
     summary: "The Mountain Horizon: the south-west mountains such as Asir and Al-Baha have cooler weather, forests and rich plant life. Initiatives protect the forests, plant juniper trees and support eco-friendly tourism.",
     keywords: ["mountain", "mountains", "asir", "baha", "al-baha", "forest", "forests", "juniper", "tourism", "eco", "ecotourism", "south", "west", "video"],
+    title_ar: "الأفق الجبلي",
+    text_ar: "تتميز جبال الجنوب الغربي، كجبال عسير والباحة، بأجواء أكثر اعتدالًا وغابات وغطاء نباتي غني. وتعمل المبادرات على حماية هذه الغابات، وزراعة أشجار العرعر، ودعم السياحة الصديقة للبيئة.",
+    summary_ar: "الأفق الجبلي: تتميز جبال الجنوب الغربي مثل عسير والباحة بأجواء معتدلة وغابات وغطاء نباتي غني، وتحمي المبادرات هذه الغابات وتزرع العرعر وتدعم السياحة الصديقة للبيئة.",
+    keywords_ar: ["جبلي", "جبال", "جبل", "عسير", "باحة", "غابات", "غابة", "عرعر", "سياحة", "جنوب", "فيديو"],
   },
   {
     id: "horizon-urban",
@@ -124,6 +181,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Cities are where most people live. Projects like green parks, tree-lined streets, public transport, and recycling programs help make cities cleaner, cooler, and healthier for everyone.",
     summary: "The Urban Horizon: green parks, tree-lined streets, public transport and recycling programs help make cities cleaner, cooler and healthier for everyone.",
     keywords: ["urban", "city", "cities", "parks", "park", "streets", "public", "transport", "transportation", "recycling", "programs", "healthier"],
+    title_ar: "الأفق الحضري",
+    text_ar: "يعيش معظم الناس في المدن. وتسهم مشروعات مثل الحدائق الخضراء، والشوارع المشجّرة، والنقل العام، وبرامج إعادة التدوير في جعل المدن أنظف وألطف جوًا وأكثر صحة للجميع.",
+    summary_ar: "الأفق الحضري: الحدائق الخضراء والشوارع المشجّرة والنقل العام وبرامج إعادة التدوير تجعل المدن أنظف وألطف جوًا وأكثر صحة للجميع.",
+    keywords_ar: ["حضري", "مدن", "مدينة", "حدائق", "حديقة", "شوارع", "نقل", "عام", "تدوير", "برامج"],
   },
   {
     id: "survey",
@@ -132,6 +193,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Registered users can take the Environmental Awareness Survey after signing in. It asks which environmental topics interest them, which sustainable practices they already follow, how often they recycle, how well they know the Saudi Green Initiative, and for written feedback.",
     summary: "After signing in, registered users can take the Environmental Awareness Survey about the topics that interest them, the sustainable practices they follow, how often they recycle, how well they know the Saudi Green Initiative, plus written feedback.",
     keywords: ["survey", "questionnaire", "questions", "take", "awareness", "topics", "practices", "answers"],
+    title_ar: "استبيان الوعي البيئي",
+    text_ar: "يمكن للمستخدمين المسجلين المشاركة في استبيان الوعي البيئي بعد تسجيل الدخول. ويسأل عن الموضوعات البيئية التي تهمّهم، والممارسات المستدامة التي يتبعونها، وعدد مرات إعادة التدوير، ومدى معرفتهم بمبادرة السعودية الخضراء، مع ملاحظات مكتوبة.",
+    summary_ar: "بعد تسجيل الدخول يمكن للمستخدمين المسجلين المشاركة في استبيان الوعي البيئي عن الموضوعات التي تهمّهم، والممارسات المستدامة التي يتبعونها، وعدد مرات إعادة التدوير، ومعرفتهم بمبادرة السعودية الخضراء، مع ملاحظات مكتوبة.",
+    keywords_ar: ["استبيان", "استبانة", "اسئلة", "وعي", "مشاركة", "اجابات", "ممارسات"],
   },
   {
     id: "account",
@@ -140,6 +205,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Visitors create an account on the Sign Up page with their name, date of birth, gender, academic level, college, home city, environmental interests, an email address, a username, a password with at least 8 characters, one number and one uppercase letter, and a CAPTCHA. After registering they go to the Sign In page, where they sign in with their username or email and their password.",
     summary: "Create an account on the Sign Up page with your details, an email, a username, a password (at least 8 characters with a number and an uppercase letter) and the CAPTCHA. Then sign in with your username or email and your password.",
     keywords: ["sign", "signup", "register", "registration", "account", "create", "login", "log", "signin", "username", "email", "mail", "password", "captcha", "join"],
+    title_ar: "إنشاء حساب وتسجيل الدخول",
+    text_ar: "ينشئ الزائر حسابًا في صفحة إنشاء الحساب بإدخال اسمه وتاريخ ميلاده وجنسه ومستواه الدراسي وكليته ومدينته واهتماماته البيئية وبريده الإلكتروني واسم مستخدم وكلمة مرور لا تقل عن 8 خانات وتحتوي على رقم وحرف إنجليزي كبير، مع رمز التحقق. وبعد التسجيل ينتقل إلى صفحة تسجيل الدخول ليدخل باسم المستخدم أو البريد الإلكتروني وكلمة المرور.",
+    summary_ar: "أنشئ حسابًا من صفحة إنشاء الحساب ببياناتك وبريدك الإلكتروني واسم مستخدم وكلمة مرور (8 خانات على الأقل مع رقم وحرف إنجليزي كبير) ورمز التحقق، ثم سجّل الدخول باسم المستخدم أو البريد الإلكتروني وكلمة المرور.",
+    keywords_ar: ["حساب", "تسجيل", "انشاء", "انشئ", "انشي", "اسجل", "ادخل", "اشتراك", "دخول", "مستخدم", "بريد", "ايميل", "كلمة", "مرور", "رمز", "تحقق", "انضمام", "سجل"],
   },
   {
     id: "ratings",
@@ -148,6 +217,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "The Ratings & Feedback page shows every rating from 1 to 5 stars and every comment that visitors have shared, with the average rating. Signed-in users can add their own rating and comment.",
     summary: "The Ratings & Feedback page lists all 1-5 star ratings and comments with the average rating; signed-in users can add their own.",
     keywords: ["rating", "ratings", "rate", "stars", "feedback", "comment", "comments", "review", "reviews", "opinion"],
+    title_ar: "التقييمات والآراء",
+    text_ar: "تعرض صفحة التقييمات والآراء جميع التقييمات من 1 إلى 5 نجوم وكل التعليقات التي شاركها الزوار مع متوسط التقييم. ويمكن للمستخدمين المسجلين إضافة تقييمهم وتعليقهم.",
+    summary_ar: "تعرض صفحة التقييمات والآراء كل التقييمات من 1 إلى 5 نجوم والتعليقات مع متوسط التقييم، ويمكن للمستخدمين المسجلين إضافة تقييمهم.",
+    keywords_ar: ["تقييم", "تقييمات", "قيم", "نجوم", "نجمة", "اراء", "راي", "تعليق", "تعليقات", "مراجعات", "مراجعة"],
   },
   {
     id: "about",
@@ -156,6 +229,10 @@ export const KNOWLEDGE_BASE: Passage[] = [
     text: "Green KSA was developed by a team of three Information Systems students at Imam Mohammad Ibn Saud Islamic University for the IS337 Application Development course. The About Us page presents each developer in a slideshow.",
     summary: "Green KSA was built by three Information Systems students at Imam Mohammad Ibn Saud Islamic University for the IS337 course; the About Us page shows each developer in a slideshow.",
     keywords: ["about", "team", "developers", "developer", "students", "who", "made", "built", "university", "imam", "course", "is337"],
+    title_ar: "من نحن",
+    text_ar: "طوّر موقع Green KSA فريق من ثلاثة طلاب في قسم نظم المعلومات بجامعة الإمام محمد بن سعود الإسلامية ضمن مقرر تطوير التطبيقات IS337. وتعرض صفحة من نحن كل مطوّر في عرض شرائح.",
+    summary_ar: "طوّر Green KSA ثلاثة طلاب من قسم نظم المعلومات بجامعة الإمام محمد بن سعود الإسلامية ضمن مقرر IS337، وتعرض صفحة من نحن كل مطوّر في عرض شرائح.",
+    keywords_ar: ["فريق", "مطورين", "مطور", "طلاب", "طالب", "من", "صمم", "طور", "جامعة", "امام", "مقرر", "نحن"],
   },
 ];
 

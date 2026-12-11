@@ -40,8 +40,10 @@ function updateSelectionCount() {
     var practices = countChecked("practices");
     var total = topics + practices;
     selectionCount.textContent = total === 0
-        ? "No topics or practices selected yet."
-        : "You selected " + topics + (topics === 1 ? " topic" : " topics") + " and " + practices + (practices === 1 ? " practice." : " practices.");
+        ? t("No topics or practices selected yet.")
+        : GK_I18N.lang === "ar"
+            ? t("You selected topics: {topics}, practices: {practices}.", { topics: topics, practices: practices })
+            : "You selected " + topics + (topics === 1 ? " topic" : " topics") + " and " + practices + (practices === 1 ? " practice." : " practices.");
     return total;
 }
 
@@ -89,7 +91,7 @@ document.querySelectorAll('input[name="recycle"]').forEach(function (r) { r.addE
 document.getElementById("awareness").addEventListener("change", validateAwareness);
 
 feedbackInput.addEventListener("input", function () {      // INPUT: written feedback
-    feedbackCount.textContent = feedbackInput.value.length + " / 500 characters";
+    feedbackCount.textContent = t("{n} / 500 characters", { n: feedbackInput.value.length });
     if (triedToSubmit) validateFeedback();
 });
 
@@ -105,8 +107,9 @@ surveyForm.addEventListener("submit", async function (event) { // SUBMIT: valida
     var results = [validateSelection(), validateRecycle(), validateAwareness(), validateFeedback()];
     var errorCount = results.filter(function (ok) { return !ok; }).length;
     if (errorCount > 0) {
-        showFormMessage("surveyMessage", "error", "Your survey was not sent. Please complete the " + errorCount +
-            (errorCount === 1 ? " highlighted question." : " highlighted questions."));
+        showFormMessage("surveyMessage", "error", errorCount === 1
+            ? "Your survey was not sent. Please complete the 1 highlighted question."
+            : t("Your survey was not sent. Please complete the {n} highlighted questions.", { n: errorCount }));
         focusFirstError(surveyForm);
         return;
     }
@@ -136,9 +139,10 @@ surveyForm.addEventListener("submit", async function (event) { // SUBMIT: valida
         document.getElementById("surveyWelcome").hidden = true;
         submitted = true;
         showSuccessScreen(document.getElementById("surveyArea"), {
-            title: "Thank you, " + current.username + "!",
-            message: "Your survey has been submitted and saved: " + total + (total === 1 ? " selection" : " selections") +
-                " and your feedback. Together we can build a greener Saudi Arabia.",
+            title: t("Thank you, {name}!", { name: current.username }),
+            message: t(total === 1
+                ? "Your survey has been submitted and saved: 1 selection and your feedback. Together we can build a greener Saudi Arabia."
+                : "Your survey has been submitted and saved: {n} selections and your feedback. Together we can build a greener Saudi Arabia.", { n: total }),
             note: "What would you like to do next?",
             actions: [
                 { label: "Rate Green KSA", href: "feedback.html" },

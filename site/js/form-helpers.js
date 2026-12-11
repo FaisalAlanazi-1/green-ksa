@@ -1,6 +1,7 @@
 /* =========================================================
    Saudi Green Life - shared form helper functions
    Used by signup.js, signin.js and survey.js
+   Every message goes through t() so it is shown in the chosen language.
    ========================================================= */
 
 /* Show an error message under a field (or a group of fields). */
@@ -9,7 +10,7 @@ function showError(fieldId, message) {
     var field = document.getElementById(fieldId);
 
     if (errorBox) {
-        errorBox.textContent = message;
+        errorBox.textContent = t(message);
     }
     if (field) {
         field.classList.add("invalid");
@@ -46,7 +47,7 @@ function resetFieldState(fieldId) {
 function showFormMessage(boxId, type, message) {
     var box = document.getElementById(boxId);
     box.className = "form-message " + type;
-    box.textContent = message;
+    box.textContent = t(message);
 }
 
 /* Hide the main result message of a form. */
@@ -95,10 +96,10 @@ function showSuccessScreen(form, options) {
 
     var title = document.createElement("h2");
     title.tabIndex = -1;
-    title.textContent = options.title;
+    title.textContent = t(options.title);
 
     var message = document.createElement("p");
-    message.textContent = options.message;
+    message.textContent = t(options.message);
 
     screen.appendChild(icon);
     screen.appendChild(title);
@@ -107,7 +108,7 @@ function showSuccessScreen(form, options) {
     if (options.note) {
         var note = document.createElement("p");
         note.className = "success-note";
-        note.textContent = options.note;
+        note.textContent = t(options.note);
         screen.appendChild(note);
     }
 
@@ -124,7 +125,7 @@ function showSuccessScreen(form, options) {
             el.addEventListener("click", function () { action.onClick(screen); });
         }
         el.className = "btn " + (index === 0 ? "btn-primary" : "btn-outline");
-        el.textContent = action.label;
+        el.textContent = t(action.label);
         actions.appendChild(el);
     });
     screen.appendChild(actions);

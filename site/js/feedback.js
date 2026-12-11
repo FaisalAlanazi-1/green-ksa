@@ -18,7 +18,7 @@ var RATING_WORDS = { 1: "Poor", 2: "Fair", 3: "Good", 4: "Very good", 5: "Excell
 function starsText(rating) {
     var wrap = document.createElement("span");
     wrap.className = "stars";
-    wrap.setAttribute("aria-label", rating + " out of 5 stars");
+    wrap.setAttribute("aria-label", t("{n} out of 5 stars", { n: rating }));
     for (var i = 1; i <= 5; i++) {
         var s = document.createElement("span");
         s.textContent = "★";
@@ -33,7 +33,8 @@ function starsText(rating) {
 async function loadFeedback() {
     var list = document.getElementById("feedbackList");
     if (!GK.sb) {
-        list.innerHTML = '<li class="empty-state">Reviews are not available right now.</li>';
+        list.innerHTML = '<li class="empty-state"></li>';
+        list.firstChild.textContent = t("Reviews are not available right now.");
         return;
     }
     var result = await GK.sb.from("feedback")
@@ -41,15 +42,17 @@ async function loadFeedback() {
         .order("created_at", { ascending: false })
         .limit(100);
     if (result.error) {
-        list.innerHTML = '<li class="empty-state">We could not load the reviews. Please refresh the page.</li>';
-        document.getElementById("ratingCount").textContent = "Reviews are unavailable.";
+        list.innerHTML = '<li class="empty-state"></li>';
+        list.firstChild.textContent = t("We could not load the reviews. Please refresh the page.");
+        document.getElementById("ratingCount").textContent = t("Reviews are unavailable.");
         return;
     }
 
     var rows = result.data || [];
     list.textContent = "";
     if (rows.length === 0) {
-        list.innerHTML = '<li class="empty-state">No reviews yet. Be the first to rate Green KSA!</li>';
+        list.innerHTML = '<li class="empty-state"></li>';
+        list.firstChild.textContent = t("No reviews yet. Be the first to rate Green KSA!");
     }
     rows.forEach(function (row) {
         var item = document.createElement("li");
@@ -63,7 +66,7 @@ async function loadFeedback() {
         var date = document.createElement("time");
         date.className = "feedback-date";
         date.dateTime = row.created_at;
-        date.textContent = new Date(row.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+        date.textContent = GK_I18N.formatDate(row.created_at);
         meta.appendChild(author);
         meta.appendChild(date);
         var comment = document.createElement("p");
@@ -84,7 +87,7 @@ async function loadFeedback() {
     var avgStars = document.getElementById("avgStars");
     avgStars.textContent = "";
     avgStars.appendChild(starsText(Math.round(average)));
-    document.getElementById("ratingCount").textContent = rows.length + (rows.length === 1 ? " review" : " reviews");
+    document.getElementById("ratingCount").textContent = rows.length === 1 ? t("1 review") : t("{n} reviews", { n: rows.length });
     var bars = document.getElementById("ratingBars");
     bars.textContent = "";
     for (var star = 5; star >= 1; star--) {
@@ -93,7 +96,7 @@ async function loadFeedback() {
         bar.innerHTML = '<span></span><div class="track"><div class="fill"></div></div><span></span>';
         bar.children[0].textContent = star + "★";
         bar.children[2].textContent = counts[star];
-        bar.setAttribute("aria-label", counts[star] + " reviews with " + star + " stars");
+        bar.setAttribute("aria-label", t("{count} reviews with {star} stars", { count: counts[star], star: star }));
         bars.appendChild(bar);
         (function (fill, pct) { requestAnimationFrame(function () { fill.style.width = pct + "%"; }); })(bar.querySelector(".fill"), rows.length ? (counts[star] / rows.length) * 100 : 0);
     }
@@ -115,12 +118,12 @@ function validateComment() {
 
 document.querySelectorAll('input[name="rating"]').forEach(function (radio) {
     radio.addEventListener("change", function () {
-        ratingCaption.textContent = radio.value + " of 5 stars - " + RATING_WORDS[radio.value];
+        ratingCaption.textContent = t("{n} of 5 stars - {word}", { n: radio.value, word: t(RATING_WORDS[radio.value]) });
         validateRating();
     });
 });
 commentInput.addEventListener("input", function () {
-    commentCount.textContent = commentInput.value.length + " / 500 characters";
+    commentCount.textContent = t("{n} / 500 characters", { n: commentInput.value.length });
     if (triedToSubmit) validateComment();
 });
 feedbackBtn.addEventListener("click", function () {
@@ -147,8 +150,8 @@ feedbackForm.addEventListener("submit", async function (event) {
         triedToSubmit = false;
         resetFieldState("comment");
         hideFormMessage("feedbackMessage");
-        ratingCaption.textContent = "No rating selected.";
-        commentCount.textContent = "0 / 500 characters";
+        ratingCaption.textContent = t("No rating selected.");
+        commentCount.textContent = t("{n} / 500 characters", { n: 0 });
         await loadFeedback();
         var mine = document.querySelector(".feedback-item");   // newest first = the new review
         if (mine) mine.classList.add("is-new");
@@ -156,7 +159,7 @@ feedbackForm.addEventListener("submit", async function (event) {
         // Success: replace the form with a thank-you screen and clear next steps.
         showSuccessScreen(feedbackForm, {
             title: "Thanks for your rating!",
-            message: "Your " + stars + "-star rating and comment are now visible to everyone on this page.",
+            message: t("Your {n}-star rating and comment are now visible to everyone on this page.", { n: stars }),
             actions: [
                 { label: "See your review", onClick: function () {
                     if (mine) { mine.scrollIntoView({ block: "center", behavior: "smooth" }); mine.focus(); }

@@ -16,11 +16,12 @@ Green KSA is a student website for the IS337 Application Development course at I
 | Survey | Signed-in users only. At least one topic or practice, required questions 3 and 4, and required written feedback. Answers are saved in Supabase, then the form is replaced by a thank-you screen with next steps. |
 | Ratings & Feedback | 1-5 star rating and comment (signed-in users). After posting, a thank-you screen links to the new review. Everyone can read all reviews with the average. Comments are rendered as plain text, and only the username is shown. |
 | About Us | JavaScript slideshow (arrows, dots, keyboard) with a short profile of each developer. |
-| Ask Green KSA | Chat panel on every page. It answers from a curated knowledge base built from the site's pages, links to the source section, and refuses anything else with a fixed reply. |
+| Ask Green KSA | Chat panel on every page. It answers from a curated knowledge base built from the site's pages, links to the source section, and refuses anything else with a fixed reply. Questions written in Arabic are answered in Arabic. |
+| English / العربية | A language button in the header switches the whole site to Arabic: right-to-left layout, Arabic fonts (IBM Plex Sans Arabic, Noto Kufi Arabic), every page text, form message, success screen and chatbot reply. The choice is remembered, and `?lang=ar` or `?lang=en` in the address also sets it. |
 
 ## Technology stack
 
-- **Frontend:** HTML5, CSS3 and plain JavaScript (no framework), Google Fonts (Fraunces, Inter)
+- **Frontend:** HTML5, CSS3 and plain JavaScript (no framework), Google Fonts (Fraunces, Inter, IBM Plex Sans Arabic, Noto Kufi Arabic)
 - **Backend:** [Supabase](https://supabase.com): Auth, PostgreSQL with Row Level Security, Edge Functions (Deno/TypeScript)
 - **AI:** Retrieval over the curated knowledge base. If an `ANTHROPIC_API_KEY` secret is set, Claude writes the answer and the function validates it before it is shown.
 - **Hosting:** Vercel (static site, deployed from this repository's `site/` folder)
@@ -32,6 +33,7 @@ site/                     Website (deploy this folder)
   index.html ...          7 pages: index, initiatives, survey, feedback, about, signup, signin
   style.css               One stylesheet for all pages
   js/                     app.js (shared), page scripts, chat.js, config.js / config.example.js
+  js/i18n.js, lang-ar.js  Language switch and the Arabic translations (key = English text)
   images/, videos/        Assets from Assignments 1 and 2
 database/
   green_ksa_database.sql  The complete database script (both migrations in one file)
@@ -113,6 +115,7 @@ A trigger on `auth.users` rejects any sign-up without a ticket, so the CAPTCHA c
 - **Knowledge:** 18 passages taken from the published pages (`supabase/functions/ask-green-ksa/knowledge-base.ts`). Each passage has a title and a link to an existing page section. Chat history, survey answers, feedback and accounts are never included.
 - **Before any answer:** override attempts ("ignore your instructions", role-play, requests for keys) and unrelated questions get a fixed reply. Questions asking for facts the site does not contain get *"I couldn't find that information on Green KSA."* Vague messages get one short clarifying question. For mixed messages, only the clearly separable site question is answered.
 - **After generation:** the answer must be JSON that cites retrieved passage IDs and contains no links. Links are added by the code from the knowledge base, so they cannot be invented.
+- **Arabic:** each passage also has the same text in Arabic. Arabic questions are normalized (short vowels and letter forms) and lightly stemmed before matching, the same scope and safety rules have Arabic versions, and replies and source titles come back in Arabic.
 - **Limits:** questions are limited to 300 characters and answers to 700. The function has no database access, no web browsing and no write actions. If the service is down, the chat shows an error and the rest of the site keeps working.
 
 | Supported answer with a source link | Off-topic request refused |

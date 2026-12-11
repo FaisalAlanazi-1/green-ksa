@@ -90,7 +90,7 @@ a:hover { color: var(--green-900); }
 
 .skip-link {
     position: absolute;
-    left: 12px;
+    inset-inline-start: 12px;
     top: -60px;
     z-index: 100;
     background: var(--green-900);
@@ -144,7 +144,7 @@ a:hover { color: var(--green-900); }
     gap: 10px;
     text-decoration: none;
     color: var(--green-900);
-    margin-right: auto;
+    margin-inline-end: auto;
 }
 .brand img { height: 44px; width: auto; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
@@ -357,11 +357,11 @@ a:hover { color: var(--green-900); }
 .split-media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
 
 .check-list { list-style: none; padding: 0; margin: 0 0 1.2em; }
-.check-list li { position: relative; padding-left: 30px; margin-bottom: 10px; }
+.check-list li { position: relative; padding-inline-start: 30px; margin-bottom: 10px; }
 .check-list li::before {
     content: "";
     position: absolute;
-    left: 0;
+    inset-inline-start: 0;
     top: 0.45em;
     width: 18px;
     height: 18px;
@@ -396,7 +396,7 @@ a:hover { color: var(--green-900); }
     background: rgba(255, 255, 255, 0.08);
     color: var(--white);
     font: 500 0.95rem/1.3 var(--font-body);
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
@@ -517,7 +517,7 @@ fieldset.choice-group legend { padding: 0 6px; }
 }
 .choice:hover { background: var(--green-50); border-color: #b9d3b6; }
 .choice:has(input:checked) { background: var(--green-50); border-color: var(--green-700); }
-.choice input { width: 18px; height: 18px; margin: 0 10px 0 0; accent-color: var(--green-700); cursor: pointer; flex: none; }
+.choice input { width: 18px; height: 18px; margin: 0; margin-inline-end: 10px; accent-color: var(--green-700); cursor: pointer; flex: none; }
 .form-group .choice label,
 .choice label { display: inline; margin: 0; padding: 12px 0; flex: 1; cursor: pointer; font-weight: 400; }
 
@@ -589,9 +589,9 @@ fieldset.choice-group legend { padding: 0 6px; }
     font-weight: 600;
     line-height: 1.5;
 }
-.form-message.error { display: block; color: var(--error); background: var(--error-bg); border-left: 5px solid var(--error); }
-.form-message.success { display: block; color: var(--success); background: var(--success-bg); border-left: 5px solid var(--green-700); }
-.form-message.info { display: block; color: var(--green-900); background: var(--sand-100); border-left: 5px solid var(--gold); }
+.form-message.error { display: block; color: var(--error); background: var(--error-bg); border-inline-start: 5px solid var(--error); }
+.form-message.success { display: block; color: var(--success); background: var(--success-bg); border-inline-start: 5px solid var(--green-700); }
+.form-message.info { display: block; color: var(--green-900); background: var(--sand-100); border-inline-start: 5px solid var(--gold); }
 .form-message a { color: inherit; }
 
 .form-footer-link { text-align: center; margin: 18px 0 0; color: var(--muted); }
@@ -694,14 +694,15 @@ fieldset.choice-group legend { padding: 0 6px; }
 /* ---------- 8. Chatbot (Ask Green KSA) ---------- */
 .chat-launcher {
     position: fixed;
-    right: 20px;
+    inset-inline-end: 20px;
     bottom: 20px;
     z-index: 60;
     display: inline-flex;
     align-items: center;
     gap: 10px;
     min-height: 54px;
-    padding: 0 20px 0 16px;
+    padding-block: 0;
+    padding-inline: 16px 20px;
     border-radius: 999px;
     border: 0;
     background: var(--green-900);
@@ -716,7 +717,7 @@ fieldset.choice-group legend { padding: 0 6px; }
 
 .chat-panel {
     position: fixed;
-    right: 20px;
+    inset-inline-end: 20px;
     bottom: 88px;
     z-index: 70;
     width: min(400px, calc(100vw - 32px));
@@ -745,7 +746,7 @@ fieldset.choice-group legend { padding: 0 6px; }
 .chat-header h2 { color: var(--white); font-size: 1.15rem; margin: 0; }
 .chat-header p { margin: 0; font-size: 0.8rem; color: #c8dbc5; }
 .chat-close {
-    margin-left: auto; width: 44px; height: 44px; border-radius: 50%; border: 0;
+    margin-inline-start: auto; width: 44px; height: 44px; border-radius: 50%; border: 0;
     background: rgba(255, 255, 255, 0.1); color: var(--white); font-size: 1.3rem; cursor: pointer;
 }
 .chat-close:hover { background: rgba(255, 255, 255, 0.2); }
@@ -753,8 +754,8 @@ fieldset.choice-group legend { padding: 0 6px; }
 
 .chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--sand-50); }
 .msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; animation: msgIn 0.25s var(--ease); }
-.msg-user { align-self: flex-end; background: var(--green-800); color: var(--white); border-bottom-right-radius: 4px; }
-.msg-bot { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg-user { align-self: flex-end; background: var(--green-800); color: var(--white); border-end-end-radius: 4px; }
+.msg-bot { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-end-start-radius: 4px; }
 .msg-bot.msg-refuse { background: var(--sand-100); }
 .msg-error { align-self: flex-start; background: var(--error-bg); color: var(--error); border: 1px solid #f2c4c0; }
 .msg-sources { margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--sand-200); font-size: 0.85rem; }
@@ -772,7 +773,7 @@ fieldset.choice-group legend { padding: 0 6px; }
 .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); background: var(--white); }
 .chat-form input { flex: 1; min-height: 46px; }
 .chat-form button { min-height: 46px; padding: 0 16px; }
-.chat-count { font-size: 0.75rem; color: var(--muted); padding: 0 16px 8px; text-align: right; background: var(--white); margin: 0; }
+.chat-count { font-size: 0.75rem; color: var(--muted); padding: 0 16px 8px; text-align: end; background: var(--white); margin: 0; }
 
 /* ---------- 9. Footer ---------- */
 .site-footer { background: var(--green-950); color: #b9cdb6; padding: 48px 0 28px; margin-top: auto; }
@@ -846,16 +847,16 @@ fieldset.choice-group legend { padding: 0 6px; }
     .hero { min-height: 560px; }
     .hero-content { padding: 100px 0 40px; }
     .hero-actions .btn { flex: 1 1 100%; }
-    .slide { grid-template-columns: 1fr; text-align: left; }
+    .slide { grid-template-columns: 1fr; text-align: start; }
     .slide-avatar { width: 128px; height: 128px; font-size: 2.6rem; }
     .slide dl { grid-template-columns: 1fr; gap: 2px; }
     .slide dt { margin-top: 8px; }
     .footer-grid { grid-template-columns: 1fr; }
     .brand-tag { display: none; }
     .captcha-field { max-width: none; }
-    .chat-launcher { right: 12px; bottom: 12px; }
+    .chat-launcher { inset-inline-end: 12px; bottom: 12px; }
     .chat-launcher .label { display: none; }
-    .chat-launcher { padding: 0 16px; }
+    .chat-launcher { padding-inline: 16px; }
     .chat-panel { right: 8px; left: 8px; bottom: 78px; width: auto; height: calc(100vh - 100px); }
 }
 
@@ -887,3 +888,46 @@ fieldset.choice-group legend { padding: 0 6px; }
 .success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
 .feedback-item.is-new { border-color: var(--green-700); box-shadow: 0 0 0 3px rgba(31, 107, 58, 0.18); }
 @keyframes popIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* ---------- 12. Language switch and Arabic (right-to-left) ---------- */
+.lang-switch {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--green-900);
+    font: 600 0.95rem/1 "IBM Plex Sans Arabic", var(--font-body);
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.lang-switch[lang="en"] { font-family: var(--font-body); }
+.lang-switch:hover { background: var(--green-100); border-color: var(--green-700); }
+
+/* Hide the page for a moment while the Arabic text is put in (no English flash). */
+html.i18n-pending body { visibility: hidden; }
+
+html[lang="ar"] {
+    --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+    --font-display: "Noto Kufi Arabic", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+/* Arabic letters are joined, so they must never be spaced apart or upper-cased. */
+html[lang="ar"] body * { letter-spacing: 0 !important; text-transform: none !important; }
+html[lang="ar"] body { line-height: 1.8; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.45; }
+html[lang="ar"] .eyebrow, html[lang="ar"] .form-section-title { font-size: 0.9rem; }
+/* Emails, usernames, passwords and codes are typed left-to-right. */
+html[lang="ar"] input[type="email"], html[lang="ar"] input[type="password"],
+html[lang="ar"] #username, html[lang="ar"] .captcha-field { direction: ltr; text-align: right; }
+html[lang="ar"] input[type="email"]::placeholder { text-align: right; }
+[dir="rtl"] .page-banner.has-image {
+    background: linear-gradient(270deg, rgba(11, 46, 27, 0.94), rgba(11, 46, 27, 0.55)), var(--banner-image) center / cover no-repeat;
+}
+[dir="rtl"] .chat-panel { transform-origin: bottom left; }
+/* Usernames are Latin text inside Arabic sentences: keep them as one unit. */
+[data-username], #registeredName, .feedback-author { unicode-bidi: isolate; }
+[dir="rtl"] .slideshow .slide.active { animation-name: slideInRtl; }
+@keyframes slideInRtl { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+    .lang-switch { padding: 0 10px; font-size: 0.85rem; }
+}

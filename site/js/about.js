@@ -32,8 +32,9 @@ dots.forEach(function (dot) {
     dot.addEventListener("click", function () { showSlide(Number(dot.getAttribute("data-slide"))); });
 });
 document.querySelector(".slideshow").addEventListener("keydown", function (event) {
-    if (event.key === "ArrowRight") plusSlides(1);
-    if (event.key === "ArrowLeft") plusSlides(-1);
+    var forward = document.documentElement.dir === "rtl" ? "ArrowLeft" : "ArrowRight";   // Arabic reads right-to-left
+    if (event.key === forward) plusSlides(1);
+    else if (event.key === "ArrowLeft" || event.key === "ArrowRight") plusSlides(-1);
 });
 
 showSlide(slideIndex);

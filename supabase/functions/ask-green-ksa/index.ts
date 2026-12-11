@@ -5,8 +5,9 @@
 //    retrieval-only mode from the passages themselves.
 // 4. Validates the answer and attaches source links from the knowledge base.
 // It has no database access, no web browsing and cannot change anything.
+// Arabic questions (or lang "ar" from the Arabic site) are answered in Arabic.
 import {
-  buildPrompt, extractiveAnswer, MAX_QUESTION_LENGTH, NOT_FOUND, plan, sourcesFor, validateModelOutput,
+  buildPrompt, detectLang, extractiveAnswer, MAX_QUESTION_LENGTH, MESSAGES, plan, sourcesFor, validateModelOutput,
 } from "./chat-logic.ts";
 
 const DEFAULT_ORIGINS = "http://localhost:8000,http://127.0.0.1:8000,https://green-ksa.vercel.app";
@@ -50,9 +51,11 @@ Deno.serve(async (req) => {
   if (req.method !== "POST") return reply(req, 405, { error: "Method not allowed" });
 
   let message = "";
+  let siteLang = "en";
   try {
     const body = await req.json();
     message = typeof body.message === "string" ? body.message.trim() : "";
+    siteLang = body.lang === "ar" ? "ar" : "en";
   } catch {
     return reply(req, 400, { error: "Invalid request." });
   }
@@ -62,7 +65,8 @@ Deno.serve(async (req) => {
   }
 
   // Scope is decided here, before any AI call.
-  const decision = plan(message);
+  const lang = detectLang(message, siteLang);
+  const decision = plan(message, lang);
   if (decision.kind !== "answer") {
     return reply(req, 200, { answer: decision.reply, sources: [], type: decision.kind });
   }
@@ -73,7 +77,7 @@ Deno.serve(async (req) => {
 
   if (apiKey) {
     mode = "ai";
-    const { system, user } = buildPrompt(decision.question, decision.passages);
+    const { system, user } = buildPrompt(decision.question, decision.passages, lang);
     try {
       const raw = await askClaude(apiKey, system, user);
       result = validateModelOutput(raw, decision.passages);
@@ -81,15 +85,15 @@ Deno.serve(async (req) => {
       return reply(req, 503, { error: "Ask Green KSA is unavailable right now. Please try again later." });
     }
   } else {
-    result = extractiveAnswer(decision.passages);
+    result = extractiveAnswer(decision.passages, lang);
   }
 
-  if (!result) return reply(req, 200, { answer: NOT_FOUND, sources: [], type: "not_found" });
+  if (!result) return reply(req, 200, { answer: MESSAGES[lang].notFound, sources: [], type: "not_found" });
 
-  const sources = sourcesFor(result.sourceIds, decision.passages);
-  if (sources.length === 0) return reply(req, 200, { answer: NOT_FOUND, sources: [], type: "not_found" });
+  const sources = sourcesFor(result.sourceIds, decision.passages, lang);
+  if (sources.length === 0) return reply(req, 200, { answer: MESSAGES[lang].notFound, sources: [], type: "not_found" });
 
   let answer = result.answer;
-  if (decision.skippedPart) answer += " (I only answered the part of your message about Green KSA.)";
-  return reply(req, 200, { answer, sources, type: "answer", mode });
+  if (decision.skippedPart) answer += MESSAGES[lang].skipped;
+  return reply(req, 200, { answer, sources, type: "answer", mode, lang });
 });

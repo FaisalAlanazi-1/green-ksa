@@ -20,7 +20,7 @@ var redirecting = false;
     var params = new URLSearchParams(window.location.search);
     var registered = params.get("registered");
     if (!registered) return;
-    document.getElementById("registeredName").textContent = "\"" + registered + "\"";
+    document.getElementById("registeredName").textContent = "\u201C" + registered + "\u201D";
     var notice = document.getElementById("registeredNotice");
     notice.hidden = false;
     usernameInput.value = registered;
@@ -54,10 +54,10 @@ function validatePassword() {
 function showMessageWithLink(type, text, linkText, href) {
     var box = document.getElementById("signinMessage");
     box.className = "form-message " + type;
-    box.textContent = text + " ";
+    box.textContent = t(text) + " ";
     var link = document.createElement("a");
     link.href = href;
-    link.textContent = linkText;
+    link.textContent = t(linkText);
     box.appendChild(link);
 }
 
@@ -126,7 +126,7 @@ signinForm.addEventListener("submit", async function (event) { // SUBMIT: check,
         await GK.updateNav();
         document.getElementById("registeredNotice").hidden = true;
         showSuccessScreen(signinForm, {
-            title: "Welcome back, " + username + "!",
+            title: t("Welcome back, {name}!", { name: username }),
             message: "You have signed in successfully. Opening the Environmental Awareness Survey...",
             actions: [{ label: "Go to the survey now", href: "survey.html?welcome=1" }],
             hide: document.querySelectorAll(".form-container > h2, .form-container > .required-note, .form-footer-link")

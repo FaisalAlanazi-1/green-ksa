@@ -24,18 +24,18 @@ var redirecting = false;   // true once the account is created and Sign In is op
 async function loadCaptcha() {
     captchaId = "";
     captchaInput.value = "";
-    captchaImage.textContent = "Loading code...";
+    captchaImage.textContent = t("Loading code...");
     try {
         var result = await GK.callFunction("captcha");
         if (!result.ok || !result.data.svg) throw new Error("captcha");
         captchaId = result.data.id;
         var img = document.createElement("img");
-        img.alt = "CAPTCHA code: six letters and numbers";
+        img.alt = t("CAPTCHA code: six letters and numbers");
         img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(result.data.svg);
         captchaImage.textContent = "";
         captchaImage.appendChild(img);
     } catch (error) {
-        captchaImage.textContent = "Could not load the code.";
+        captchaImage.textContent = t("Could not load the code.");
         showError("captchaInput", "The CAPTCHA could not be loaded. Check your connection and press \"New code\".");
     }
 }
@@ -73,7 +73,7 @@ function validatePassword() {
     setRule("rule-upper", hasUpper);
 
     if (password === "") { showError("password", "Please enter a password."); return false; }
-    if (!hasLength) { showError("password", "Password is too short: " + password.length + " of 8 characters."); return false; }
+    if (!hasLength) { showError("password", t("Password is too short: {n} of 8 characters.", { n: password.length })); return false; }
     if (!hasNumber) { showError("password", "Password must contain at least one number."); return false; }
     if (!hasUpper) { showError("password", "Password must contain at least one uppercase letter."); return false; }
     clearError("password");
@@ -209,7 +209,8 @@ signupForm.addEventListener("submit", async function (event) { // SUBMIT: valida
     var errorCount = validateSignupForm();
     if (errorCount > 0) {
         showFormMessage("signupMessage", "error",
-            "Please fix the " + errorCount + (errorCount === 1 ? " highlighted field" : " highlighted fields") + " and try again.");
+            errorCount === 1 ? "Please fix the 1 highlighted field and try again."
+                : t("Please fix the {n} highlighted fields and try again.", { n: errorCount }));
         focusFirstError(signupForm);
         return;
     }
