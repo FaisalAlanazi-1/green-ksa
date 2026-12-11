@@ -33,6 +33,8 @@ site/                     Website (deploy this folder)
   style.css               One stylesheet for all pages
   js/                     app.js (shared), page scripts, chat.js, config.js / config.example.js
   images/, videos/        Assets from Assignments 1 and 2
+database/
+  green_ksa_database.sql  The complete database script (both migrations in one file)
 supabase/
   migrations/             SQL: tables, constraints, RLS policies, functions, triggers
   functions/              Edge Functions: captcha, register, ask-green-ksa
@@ -75,7 +77,7 @@ The repository is already configured for the project's own Supabase backend. To 
    supabase link --project-ref YOUR-PROJECT-REF
    supabase db push
    ```
-   (You can also paste the two files in `supabase/migrations/` into the SQL Editor, in order.)
+   (You can also paste `database/green_ksa_database.sql` into the SQL Editor and run it once.)
 3. Deploy the Edge Functions. They do their own checks, so JWT verification is off (see `supabase/config.toml`):
    ```powershell
    supabase functions deploy captcha --no-verify-jwt
